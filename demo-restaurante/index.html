@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brisa &amp; Fuego — Cocina Costeña Contemporánea | Santa Marta</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F97316',
+        'on-primary': '#0F1115',
+        'primary-container': '#552100',
+        'on-primary-container': '#FFDBCA',
+        'secondary': '#FBBF24',
+        'on-secondary': '#0F1115',
+        'secondary-container': '#402D00',
+        'on-secondary-container': '#FFDF9F',
+        'surface': '#0F1115',
+        'surface-container-low': '#14171D',
+        'surface-container': '#1A1D24',
+        'surface-container-high': '#232730',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#AAABB0',
+        'outline': '#45474B',
+        'outline-variant': '#2F3035',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Navbar Minimalista -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg md:px-xl h-20 flex items-center justify-between gap-md">
+        <a href="#inicio" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary rounded">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+          <span class="font-display text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Brisa &amp; Fuego</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-xl">
+          <a href="#menu" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Menú</span>
+          </a>
+          <a href="#experiencia" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Experiencia</span>
+          </a>
+          <a href="#ubicacion" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Ubicación</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#ubicacion" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+            <span data-design-text-token="label-lg">Reservar Mesa</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio" class="flex-1">
+
+      <!-- 2. Hero Section -->
+      <section class="max-w-7xl mx-auto px-lg md:px-xl py-2xl md:py-3xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-lg">
+            <div class="inline-flex items-center gap-sm">
+              <span class="material-symbols-outlined text-label-lg text-secondary" aria-hidden="true">location_on</span>
+              <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Centro Histórico · Santa Marta</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Sabores del Caribe elevados al fuego lento</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">Cocina costeña contemporánea nacida entre el mar y la Sierra Nevada. Trabajamos con pesca artesanal del día, cosechas locales frescas y cocciones pacientes sobre brasa de mangle.</p>
+
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="https://wa.me/573001234567?text=Hola%20Brisa%20%26%20Fuego%2C%20quiero%20reservar%20una%20mesa" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Reservar por WhatsApp</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded border border-outline bg-surface-container text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-lg">Ver Carta Digital</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container">
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDq088rXeYOGA-T0UO6bL4VmUsKg2qbooGhDhKhNO67UAdzPg9F-hBOX-TbTiMT_vqgv-2LxIW3DUIYI3b4Hq2WNRztPlGpACHRd-tLT14tnkI1HAeNaIkKsL2oUCoaGfT2aG45hB8OQAeKYGcmmwMlC2FlS27-MGg28S-n8XGjlj-InMmN9ZsdjREfGpmSpLycmmHh2dHFWD190AFsLb6aDdstl-WFYrsSJangIRNuLENMfg" alt="Plato insignia de cocina costeña contemporánea a la brasa en Brisa &amp; Fuego" class="w-full h-full object-cover">
+              </div>
+              <div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-md">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Brasa de mangle · Pesca del Caribe</span>
+                <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">12:30 – 23:30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Platos Estrella -->
+      <section id="menu" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-lg md:px-xl py-2xl md:py-3xl flex flex-col gap-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-sm max-w-2xl">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Carta de Temporada</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Platos Estrella</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Tres creaciones que resumen nuestra cocina: producto costero fresco, fuego paciente y técnica contemporánea.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Plato 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition-colors duration-surface-enter ease-surface-enter hover:bg-surface-container-high hover:border-outline">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBakjOC9ukbK53EQjz7yl1cy1Abq6Uoj97xFKSXk0qrcf7kp7xXIwm9EQ9DIOMLJhLH9AbhySPwlsbqRQwpKTGUcMWUS22QceUHwzIEj2Oxl-94Wx0V13VWFOZjczRi92P2PK-rSWvEti9cuzbNRRFmKMsQnzAKr6qnIlLMfJb1bkXgQZ6tkzeKeaLpDkYfA9GuclNBXvVkv9-6A4dlwH1p2y3lHxPJGX-8-ipmxcDHqvbJz2Q" alt="Pulpo a la brasa sobre puré de plátano maduro" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col flex-1 justify-between gap-md p-lg">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <!-- COMPONENT: badge-status -->
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-md py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary">
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Favorito del Chef</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-secondary tabular-nums shrink-0" data-design-text-token="mono-md">$48.000 COP</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-on-surface pt-xs" data-design-text-token="title-lg">Pulpo a la Brasa</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Tentáculo sellado al carbón de mangle sobre puré sedoso de plátano maduro, aceite de achiote y brotes cítricos.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Plato 2 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition-colors duration-surface-enter ease-surface-enter hover:bg-surface-container-high hover:border-outline">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdS6s1U1zY17L_g3VC9Qqf0O742OdRkOqIzZtwHwuFIGi3CqrM2cDiJ08eECNkTLPPX1IzW2Gsltlb4WghKx-W_BzLyqLAKv67CnnZO9LY72AjFWPbc4K3MqF911OLVufekVWaOH7KleKPy5zU8jXxmu_l-gYJrl-zvrjzORfGSDzwxmGZEMjdOaIHHjsfTLm1Zk9TwRTK4FWbtZiVq7lM_JSyx44ZgeK7n-09Ig2rhzioAA" alt="Pargo rojo al fuego lento con salsa de coco" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col flex-1 justify-between gap-md p-lg">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <!-- COMPONENT: badge-status -->
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-md py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary">
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Fuego Lento</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-secondary tabular-nums shrink-0" data-design-text-token="mono-md">$62.000 COP</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-on-surface pt-xs" data-design-text-token="title-lg">Pargo Rojo al Coco</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Filete de pesca artesanal en reducción cremosa de coco titoté, limón mandarino asado y crocante de yuca.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Plato 3 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition-colors duration-surface-enter ease-surface-enter hover:bg-surface-container-high hover:border-outline">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNtJZPfr_fsrVlp_leI-HmS11GFlMmZEEPeBYHC5BJpYuOkr_7LrrbqIdJB4bJ-0CjcvwamzfZO9WA-_EAVWCNRO41TS3XSZeB9D8kjCFIHNfptX9P23bywaKV6QF5y20q1v2pEeBxP5m1mSkd_2IJsfj4uXp1UBloK-VvuQ3k92s21BYTZDuy3VCiMFOymQMjbiJEY8irVXTXRO6wio_8GyLcjoAbUYQD6vAPyDfBkC9p5OYgGg" alt="Ceviche caribeño de sierra y mango biche" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col flex-1 justify-between gap-md p-lg">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <!-- COMPONENT: badge-status -->
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-md py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary">
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Cosecha Local</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-secondary tabular-nums shrink-0" data-design-text-token="mono-md">$38.000 COP</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-on-surface pt-xs" data-design-text-token="title-lg">Ceviche de Sierra &amp; Mango</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Pesca blanca marinada en leche de tigre de maracuyá, láminas de mango biche, cilantro cimarrón y patacón.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Por qué visitarnos -->
+      <section id="experiencia" class="border-t border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-lg md:px-xl py-2xl md:py-3xl flex flex-col gap-xl">
+          <div class="flex flex-col gap-sm max-w-2xl">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">La Experiencia</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Por qué visitarnos</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Pilar 1 -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col h-full gap-md p-lg rounded-lg bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-headline-sm text-primary" aria-hidden="true">local_bar</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Coctelería de autor</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Destilados colombianos, infusiones de corozo y tamarindo, y cítricos ahumados a la brasa diseñados para acompañar cada plato.
+              </p>
+            </article>
+
+            <!-- Pilar 2 -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col h-full gap-md p-lg rounded-lg bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-headline-sm text-secondary" aria-hidden="true">wb_twilight</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Terraza con vista al atardecer</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Mesas al aire libre sobre tejados coloniales del Centro Histórico para disfrutar la brisa marina y el ocaso samario.
+              </p>
+            </article>
+
+            <!-- Pilar 3 -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col h-full gap-md p-lg rounded-lg bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-headline-sm text-primary" aria-hidden="true">music_note</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Música en vivo</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Sesiones acústicas de son caribeño, jazz tropical y vinilos curados de jueves a domingo en un ambiente íntimo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Banner de Reserva y Ubicación -->
+      <section id="ubicacion" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-lg md:px-xl py-2xl md:py-3xl">
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-xl md:p-2xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-md">
+              <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Centro Histórico · Santa Marta</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Tu mesa te espera frente a la brasa
+              </h2>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Visítanos en la Calle 16 # 3-42, a pocos pasos del Parque de los Novios. Recomendamos reservar con antelación para terraza al atardecer.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md pt-sm">
+                <div class="flex items-start gap-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">schedule</span>
+                  <div class="flex flex-col gap-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Horarios de atención</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Martes a Domingo · 12:30 p.m. – 11:30 p.m.</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-sm">
+                  <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">pin_drop</span>
+                  <div class="flex flex-col gap-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Dirección</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Calle 16 # 3-42, Centro Histórico, Santa Marta</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col lg:items-end justify-center gap-md">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="https://wa.me/573001234567?text=Hola%20Brisa%20%26%20Fuego%2C%20deseo%20reservar%20una%20mesa" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full lg:w-auto inline-flex items-center justify-center gap-sm md:gap-md px-lg md:px-xl py-md md:py-lg rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                <span class="material-symbols-outlined text-title-md md:text-title-lg" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Reservar Mesa por WhatsApp</span>
+              </a>
+              <span class="font-body text-body-md text-on-surface-variant lg:text-right" data-design-text-token="body-md">
+                Confirmación inmediata · Grupos y cenas privadas
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Footer Limpio de Demostración Web -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-lg md:px-xl py-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <div class="inline-flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+            <span class="font-display text-title-lg text-on-surface" data-design-text-token="title-lg">Brisa &amp; Fuego</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Cocina costeña contemporánea · Centro Histórico, Santa Marta
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-lg">
+          <a href="#menu" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Menú</span>
+          </a>
+          <a href="#experiencia" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Experiencia</span>
+          </a>
+          <a href="#ubicacion" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Ubicación</span>
+          </a>
+        </div>
+
+        <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          © 2026 Brisa &amp; Fuego · Demostración web
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
