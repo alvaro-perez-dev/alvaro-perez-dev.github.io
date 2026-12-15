@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Álvaro Pérez | Diseño y Desarrollo Web en Santa Marta y Colombia</title>
+  <meta name="description" content="Diseño y desarrollo páginas web rápidas, modernas y optimizadas para convertir visitantes en clientes. Landing pages, portafolios y sitios corporativos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0B1120;
+      --bg-card: #162033;
+      --bg-card-hover: #1E293B;
+      --border-subtle: rgba(148, 163, 184, 0.15);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-blue: #3B82F6;
+      --accent-sky: #38BDF8;
+      --accent-orange: #F97316;
+      --accent-green: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(249, 115, 22, 0.08) 0%, transparent 40%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-orange));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #2563EB);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.5);
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, var(--accent-orange), #EA580C);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-orange:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 96px 0 76px;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6EE7B7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 24px;
+    }
+
+    /* EFECTO HIGHLIGHT DEL MANUAL UI */
+    .highlight-word {
+      position: relative;
+      display: inline-block;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.25), rgba(249, 115, 22, 0.25));
+      border-bottom: 3px solid var(--accent-orange);
+      color: #fff;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    /* SECCIONES GENERALES */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      color: var(--accent-sky);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 620px;
+      font-size: 1.05rem;
+    }
+
+    /* GRID DE PROYECTOS CON EFECTO 3D TILT */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      perspective: 1000px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .project-card:hover {
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(59, 130, 246, 0.15);
+    }
+
+    .project-preview {
+      height: 190px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Temas visuales por proyecto */
+    .preview-slp {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    }
+    .preview-inet {
+      background: linear-gradient(135deg, #111827 0%, #065F46 100%);
+    }
+    .preview-brisa {
+      background: linear-gradient(135deg, #0F1115 0%, #9A3412 100%);
+    }
+    .preview-tayrona {
+      background: linear-gradient(135deg, #0284C7 0%, #059669 100%);
+    }
+
+    .project-badge {
+      align-self: flex-start;
+      background: rgba(11, 17, 32, 0.75);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .preview-mockup-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .project-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-body p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tech-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-sky);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* SERVICIOS CON EFECTO GLOWING */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .glow-card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .glow-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 30px rgba(249, 115, 22, 0.22);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent-sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+    }
+
+    .glow-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .glow-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .service-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #6EE7B7;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* BANNER FINAL EFECTO WOW */
+    .cta-box {
+      position: relative;
+      border-radius: 24px;
+      padding: 56px 32px;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 50%, #7C2D12 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-box p {
+      color: #E2E8F0;
+      max-width: 600px;
+      margin: 0 auto 32px;
+      font-size: 1.08rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-sky);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+      .hero {
+        padding: 64px 0 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge"></></span>
+        Álvaro Pérez
+      </a>
+      <nav class="nav-links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20vi%20tu%20portafolio%20web%20y%20me%20interesa%20cotizar%20una%20p%C3%A1gina." target="_blank" rel="noopener" class="btn btn-orange">
+          Cotizar por WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Disponible para nuevos proyectos en Santa Marta y Colombia
+        </div>
+        <h1>
+          Diseño y desarrollo páginas web <span class="highlight-word">rápidas</span> que convierten visitantes <span class="highlight-word">en clientes</span>
+        </h1>
+        <p>
+          Ayudo a negocios locales, profesionales y emprendedores a tener presencia digital de alto impacto, cargando en segundos y conectadas directo a su WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary">Ver Proyectos y Demos</a>
+          <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-outline">
+            Hablar por WhatsApp (+57 312 438 5497)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VITRINA DE PROYECTOS -->
+    <section id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Vitrina de Trabajo</span>
+          <h2>Proyectos Reales y Modelos de Demostración</h2>
+          <p>Desde aplicaciones web funcionales hasta diseños listos para restaurantes, hoteles y empresas. Cualquier modelo puede adaptarse a la identidad de tu negocio.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROYECTO 1: SIN LETRA PEQUEÑA -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-slp">
+              <span class="project-badge">🟢 App Web en Vivo</span>
+              <div class="preview-mockup-title">Sin Letra Pequeña</div>
+            </div>
+            <div class="project-body">
+              <h3>comprainteligente.me</h3>
+              <p>Plataforma web interactiva con calculadoras financieras en tiempo real, simuladores de abono a capital y guías claras para tomar decisiones inteligentes.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Web App</span>
+                <span class="tech-tag">Lógica Interactiva</span>
+                <span class="tech-tag">Dominio Propio</span>
+              </div>
+              <a href="https://comprainteligente.me" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+                Visitar Sitio en Vivo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 2: DEMO RESTAURANTE -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-brisa">
+              <span class="project-badge">🍽️ Modelo Demo • Gastronomía</span>
+              <div class="preview-mockup-title">Brisa & Fuego</div>
+            </div>
+            <div class="project-body">
+              <h3>Landing Page para Restaurante</h3>
+              <p>Diseño editorial oscuro de alto contraste para gastronomía costeña. Incluye carta digital destacada, horarios, ubicación y reservas en un clic por WhatsApp.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Landing Page</span>
+                <span class="tech-tag">Carta Digital</span>
+                <span class="tech-tag">Reservas WhatsApp</span>
+              </div>
+              <!-- IMPORTANTE: Cuando subas a GitHub, ajusta este href a tu enlace de GitHub Pages de demo-restaurante -->
+              <a href="../demo-restaurante/index.html" target="_blank" class="btn btn-outline" style="width: 100%;">
+                Ver Demo Restaurante ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 3: DEMO HOTEL -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-tayrona">
+              <span class="project-badge">🌴 Modelo Demo • Turismo & Hoteles</span>
+              <div class="preview-mockup-title">Casa Tayrona Boutique</div>
+            </div>
+            <div class="project-body">
+              <h3>Web para Hotel Boutique y Turismo</h3>
+              <p>Estética luminosa estilo Resort Editorial para alojamiento y experiencias. Muestra suites, tarifas, tours locales y reserva directa sin pagar comisiones.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Resort Editorial</span>
+                <span class="tech-tag">Catálogo Suites</span>
+                <span class="tech-tag">Conversión Directa</span>
+              </div>
+              <!-- IMPORTANTE: Cuando subas a GitHub, ajusta este href a tu enlace de GitHub Pages de demo-hotel -->
+              <a href="../demo-hotel/index.html" target="_blank" class="btn btn-outline" style="width: 100%;">
+                Ver Demo Hotel ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 4: INET DIGITAL -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-inet">
+              <span class="project-badge">🚀 Proyecto Corporativo</span>
+              <div class="preview-mockup-title">Inet Digital</div>
+            </div>
+            <div class="project-body">
+              <h3>Sitio Corporativo y Servicios</h3>
+              <p>Desarrollo de identidad web empresarial enfocada en presentación clara de servicios, confianza profesional y captación rápida de clientes B2B.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Sitio Corporativo</span>
+                <span class="tech-tag">UI/UX Moderno</span>
+                <span class="tech-tag">Próximo Lanzamiento</span>
+              </div>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quisiera%20ver%20una%20muestra%20de%20un%20sitio%20corporativo%20como%20Inet%20Digital." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">
+                Solicitar Muestra Similar
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Soluciones a tu Medida</span>
+          <h2>¿Qué puedo construir para tu negocio?</h2>
+          <p>Páginas web ligeras, adaptadas 100% a celulares y diseñadas para que tus clientes te contacten sin fricción.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="glow-card">
+            <div>
+              <div class="service-icon">🔗</div>
+              <h3>Página de Enlaces Pro</h3>
+              <p>Ideal para tu biografía de Instagram o TikTok. Reúne tus redes, catálogo y botón directo de WhatsApp con tu propia marca.</p>
+            </div>
+            <div>
+              <span class="service-meta">⚡ Entrega rápida: 1 a 2 días</span>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20una%20P%C3%A1gina%20de%20Enlaces%20Pro." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Consultar</a>
+            </div>
+          </div>
+
+          <div class="glow-card">
+            <div>
+              <div class="service-icon">💼</div>
+              <h3>Portafolio Profesional</h3>
+              <p>Para médicos, abogados, asesores, arquitectos o creadores que necesitan proyectar autoridad y mostrar sus casos de éxito.</p>
+            </div>
+            <div>
+              <span class="service-meta">⚡ Entrega: 3 a 5 días</span>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20un%20Portafolio%20Profesional." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Consultar</a>
+            </div>
+          </div>
+
+          <div class="glow-card">
+            <div>
+              <div class="service-icon">🎯</div>
+              <h3>Landing Page de Ventas</h3>
+              <p>Una página enfocada en vender un producto, llenar citas o recibir reservas de restaurante/hotel directamente en tu WhatsApp.</p>
+            </div>
+            <div>
+              <span class="service-meta">⚡ Entrega: 4 a 7 días</span>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20una%20Landing%20Page%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Cotizar Landing</a>
+            </div>
+          </div>
+
+          <div class="glow-card">
+            <div>
+              <div class="service-icon">🏢</div>
+              <h3>Sitio Web Informativo</h3>
+              <p>Web completa de 4 a 6 secciones para empresas consolidadas: quiénes somos, servicios detallados, galería, ubicación y contacto.</p>
+            </div>
+            <div>
+              <span class="service-meta">⚡ Entrega: 7 a 12 días</span>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20un%20Sitio%20Web%20Informativo%20completo." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Consultar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO FINAL -->
+    <section id="contacto">
+      <div class="container">
+        <div class="cta-box">
+          <h2>¿Listo para darle una imagen profesional a tu negocio?</h2>
+          <p>Escríbeme hoy mismo, cuéntame qué haces y te muestro sin compromiso cómo se vería tu página web funcionando.</p>
+          <div class="cta-buttons">
+            <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quiero%20cotizar%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener" class="btn btn-orange">
+              Escribir al WhatsApp (+57 312 438 5497)
+            </a>
+            <a href="https://www.linkedin.com/in/alvaroperez-dev/" target="_blank" rel="noopener" class="btn btn-outline">
+              Ver Perfil en LinkedIn
+            </a>
+            <a href="mailto:Alvaropjw@gmail.com" class="btn btn-outline">
+              Alvaropjw@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/alvaropjw-ai" target="_blank" rel="noopener">GitHub (@alvaropjw-ai)</a>
+        <a href="https://www.linkedin.com/in/alvaroperez-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://comprainteligente.me" target="_blank" rel="noopener">Sin Letra Pequeña</a>
+      </div>
+      <p>© 2026 Álvaro Pérez — Diseño y Desarrollo Web • Santa Marta, Colombia.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT PARA EFECTO 3D INTERACTIVO EN TARJETAS -->
+  <script>
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -4;
+        const rotateY = ((x - centerX) / centerX) * 4;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+  </script>
+</body>
+</html>
