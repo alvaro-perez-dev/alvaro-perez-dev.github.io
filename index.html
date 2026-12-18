@@ -7,19 +7,30 @@
   <meta name="description" content="Diseño y desarrollo páginas web rápidas, modernas y optimizadas para convertir visitantes en clientes. Landing pages, portafolios y sitios corporativos." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #0B1120;
-      --bg-card: #162033;
-      --bg-card-hover: #1E293B;
-      --border-subtle: rgba(148, 163, 184, 0.15);
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --accent-blue: #3B82F6;
-      --accent-sky: #38BDF8;
-      --accent-orange: #F97316;
-      --accent-green: #10B981;
+      /* Paleta extraída de tu tarjeta de marca */
+      --slate-deep: #162232;
+      --slate-mid: #26394F;
+      --slate-soft: #43576E;
+      --copper: #C86D2E;
+      --copper-dark: #A6531E;
+      --gold: #D8A46F;
+      --gold-light: #EED4B7;
+
+      /* Superficies Glassmorphism (efecto vidrio esmerilado) */
+      --glass-bg: rgba(246, 242, 238, 0.78);
+      --glass-bg-strong: rgba(249, 246, 242, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 20px 50px rgba(15, 23, 36, 0.28);
+
+      /* Textos */
+      --text-dark: #162232;
+      --text-muted: #475569;
+      --text-light: #F8FAFC;
+      --text-light-muted: #CBD5E1;
+      --accent-green: #0F9D76;
     }
 
     * {
@@ -30,13 +41,23 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-primary);
+      color: var(--text-dark);
       line-height: 1.6;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 30%, rgba(249, 115, 22, 0.08) 0%, transparent 40%);
+      min-height: 100vh;
+      /* Fondo atmosférico idéntico al degradado de tu tarjeta */
+      background-color: var(--slate-deep);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(216, 164, 111, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(200, 109, 46, 0.38) 0%, transparent 48%),
+        radial-gradient(circle at 82% 72%, rgba(216, 164, 111, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 15% 82%, rgba(38, 57, 79, 0.85) 0%, transparent 55%),
+        linear-gradient(135deg, #162232 0%, #26394F 48%, #3A4B5C 75%, #233346 100%);
+      background-attachment: fixed;
+    }
+
+    h1, h2, .serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
     }
 
     .container {
@@ -46,29 +67,30 @@
       padding: 0 24px;
     }
 
-    /* NAVBAR */
+    /* NAVBAR VIDRIO */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 17, 32, 0.8);
-      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(22, 34, 50, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 72px;
+      height: 74px;
     }
 
     .logo {
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: var(--text-light);
       text-decoration: none;
       display: flex;
       align-items: center;
@@ -76,12 +98,14 @@
     }
 
     .logo-badge {
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-orange));
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, var(--copper), var(--gold));
       color: #fff;
       font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(200, 109, 46, 0.35);
     }
 
     .nav-links {
@@ -91,15 +115,15 @@
     }
 
     .nav-links a {
-      color: var(--text-secondary);
+      color: var(--text-light-muted);
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 0.94rem;
+      font-weight: 600;
       transition: color 0.2s;
     }
 
     .nav-links a:hover {
-      color: var(--text-primary);
+      color: var(--gold-light);
     }
 
     /* BOTONES */
@@ -108,10 +132,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
       text-decoration: none;
       transition: all 0.25s ease;
       cursor: pointer;
@@ -119,56 +143,106 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-blue), #2563EB);
+      background: linear-gradient(135deg, var(--slate-deep), var(--slate-mid));
       color: #fff;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 10px 24px rgba(22, 34, 50, 0.28);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.5);
+      background: linear-gradient(135deg, var(--slate-mid), #1E2E42);
+      box-shadow: 0 14px 28px rgba(22, 34, 50, 0.38);
     }
 
-    .btn-orange {
-      background: linear-gradient(135deg, var(--accent-orange), #EA580C);
+    .btn-copper {
+      background: linear-gradient(135deg, var(--copper), var(--copper-dark));
       color: #fff;
-      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+      box-shadow: 0 10px 24px rgba(200, 109, 46, 0.34);
     }
 
-    .btn-orange:hover {
+    .btn-copper:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.45);
+      box-shadow: 0 14px 30px rgba(200, 109, 46, 0.48);
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--slate-deep);
+      border: 1px solid rgba(22, 34, 50, 0.18);
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--copper);
+      color: var(--copper-dark);
+      transform: translateY(-1px);
     }
 
-    /* HERO SECTION */
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--gold-light);
+    }
+
+    /* HERO CON BALI COLGADO SOBRE LA TARJETA DE VIDRIO */
     .hero {
-      padding: 96px 0 76px;
+      padding: 150px 0 70px;
       text-align: center;
+    }
+
+    .hero-wrapper {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .bali-cat {
+      position: absolute;
+      top: -124px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 215px;
+      height: auto;
+      z-index: 15;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 14px 20px rgba(15, 23, 36, 0.35));
+      transition: transform 0.35s ease;
+    }
+
+    .hero-wrapper:hover .bali-cat {
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .hero-glass-card {
+      position: relative;
+      z-index: 10;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 78px 42px 54px;
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #6EE7B7;
-      padding: 6px 14px;
+      background: rgba(200, 109, 46, 0.12);
+      border: 1px solid rgba(200, 109, 46, 0.35);
+      color: var(--copper-dark);
+      padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 24px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 22px;
     }
 
     .status-dot {
@@ -180,97 +254,101 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.75rem);
-      font-weight: 800;
+      font-size: clamp(2.15rem, 4.8vw, 3.55rem);
+      font-weight: 700;
       line-height: 1.15;
-      letter-spacing: -0.03em;
-      max-width: 860px;
-      margin: 0 auto 24px;
+      letter-spacing: -0.02em;
+      color: var(--slate-deep);
+      max-width: 780px;
+      margin: 0 auto 22px;
     }
 
-    /* EFECTO HIGHLIGHT DEL MANUAL UI */
     .highlight-word {
       position: relative;
       display: inline-block;
       padding: 0 8px;
       border-radius: 8px;
-      background: linear-gradient(90deg, rgba(59, 130, 246, 0.25), rgba(249, 115, 22, 0.25));
-      border-bottom: 3px solid var(--accent-orange);
-      color: #fff;
+      background: linear-gradient(90deg, rgba(200, 109, 46, 0.16), rgba(216, 164, 111, 0.28));
+      border-bottom: 3px solid var(--copper);
+      color: var(--slate-deep);
     }
 
     .hero p {
-      font-size: 1.15rem;
-      color: var(--text-secondary);
-      max-width: 650px;
-      margin: 0 auto 36px;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 630px;
+      margin: 0 auto 34px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* SECCIONES GENERALES */
+    /* SECCIONES */
     section {
-      padding: 76px 0;
+      padding: 72px 0;
     }
 
     .section-header {
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     .section-tag {
-      color: var(--accent-sky);
-      font-size: 0.85rem;
-      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       margin-bottom: 8px;
       display: block;
     }
 
     .section-header h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--text-light);
       margin-bottom: 12px;
+      text-shadow: 0 2px 14px rgba(15, 23, 36, 0.25);
     }
 
     .section-header p {
-      color: var(--text-secondary);
+      color: var(--text-light-muted);
       max-width: 620px;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
     }
 
-    /* GRID DE PROYECTOS CON EFECTO 3D TILT */
+    /* GRID DE PROYECTOS VIDRIO CON EFECTO 3D */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
       gap: 28px;
       perspective: 1000px;
     }
 
     .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--glass-shadow);
       transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       transform-style: preserve-3d;
     }
 
     .project-card:hover {
-      border-color: rgba(59, 130, 246, 0.5);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(59, 130, 246, 0.15);
+      border-color: var(--gold-light);
+      box-shadow: 0 24px 50px rgba(15, 23, 36, 0.38), 0 0 26px rgba(216, 164, 111, 0.24);
     }
 
     .project-preview {
-      height: 190px;
+      height: 185px;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -279,40 +357,41 @@
       overflow: hidden;
     }
 
-    /* Temas visuales por proyecto */
+    /* Cabeceras visuales de proyectos armonizadas con tu marca */
     .preview-slp {
-      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+      background: linear-gradient(135deg, #162232 0%, #26394F 65%, #3B5470 100%);
     }
     .preview-kyng {
-      background: linear-gradient(135deg, #0F766E 0%, #10B981 100%);
-    }
-    .preview-inet {
-      background: linear-gradient(135deg, #111827 0%, #065F46 100%);
+      background: linear-gradient(135deg, #0F5E59 0%, #177E75 55%, #C86D2E 100%);
     }
     .preview-brisa {
-      background: linear-gradient(135deg, #0F1115 0%, #9A3412 100%);
+      background: linear-gradient(135deg, #231915 0%, #8C421C 65%, #C86D2E 100%);
     }
     .preview-tayrona {
-      background: linear-gradient(135deg, #0284C7 0%, #059669 100%);
+      background: linear-gradient(135deg, #1C4B5A 0%, #2C7A7B 60%, #D8A46F 100%);
+    }
+    .preview-inet {
+      background: linear-gradient(135deg, #162232 0%, #334155 60%, #8C5830 100%);
     }
 
     .project-badge {
       align-self: flex-start;
-      background: rgba(11, 17, 32, 0.75);
+      background: rgba(22, 34, 50, 0.72);
       backdrop-filter: blur(8px);
       color: #fff;
       font-size: 0.75rem;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .preview-mockup-title {
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
       color: #fff;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
     .project-body {
@@ -323,15 +402,16 @@
     }
 
     .project-body h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--slate-deep);
       margin-bottom: 10px;
     }
 
     .project-body p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
       flex: 1;
     }
 
@@ -339,19 +419,20 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .tech-tag {
       font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent-sky);
-      background: rgba(56, 189, 248, 0.1);
+      font-weight: 700;
+      color: var(--copper-dark);
+      background: rgba(200, 109, 46, 0.12);
+      border: 1px solid rgba(200, 109, 46, 0.22);
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
-    /* SERVICIOS CON EFECTO GLOWING */
+    /* SERVICIOS VIDRIO */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -360,10 +441,13 @@
 
     .glow-card {
       position: relative;
-      background: var(--bg-card);
-      border-radius: 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
       padding: 28px;
-      border: 1px solid var(--border-subtle);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
       transition: all 0.3s ease;
       display: flex;
       flex-direction: column;
@@ -372,58 +456,63 @@
 
     .glow-card:hover {
       transform: translateY(-6px);
-      border-color: var(--accent-orange);
-      box-shadow: 0 0 30px rgba(249, 115, 22, 0.22);
+      border-color: var(--copper);
+      box-shadow: 0 24px 45px rgba(15, 23, 36, 0.35), 0 0 28px rgba(200, 109, 46, 0.24);
     }
 
     .service-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(59, 130, 246, 0.15);
-      color: var(--accent-sky);
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(200, 109, 46, 0.16), rgba(216, 164, 111, 0.26));
+      border: 1px solid rgba(200, 109, 46, 0.25);
+      color: var(--copper-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       margin-bottom: 18px;
     }
 
     .glow-card h3 {
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--slate-deep);
       margin-bottom: 10px;
     }
 
     .glow-card p {
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 0.92rem;
       margin-bottom: 20px;
     }
 
     .service-meta {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #6EE7B7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--copper-dark);
       margin-bottom: 16px;
       display: block;
     }
 
-    /* BANNER FINAL EFECTO WOW */
+    /* BANNER FINAL DE CONTACTO */
     .cta-box {
       position: relative;
-      border-radius: 24px;
-      padding: 56px 32px;
+      border-radius: 28px;
+      padding: 58px 34px;
       text-align: center;
       overflow: hidden;
-      background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 50%, #7C2D12 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(135deg, rgba(22, 34, 50, 0.92) 0%, rgba(38, 57, 79, 0.9) 55%, rgba(166, 83, 30, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(238, 212, 183, 0.38);
+      box-shadow: 0 26px 60px rgba(10, 16, 26, 0.45);
     }
 
     .cta-box h2 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 800;
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: #fff;
       margin-bottom: 16px;
       position: relative;
       z-index: 2;
@@ -433,7 +522,7 @@
       color: #E2E8F0;
       max-width: 600px;
       margin: 0 auto 32px;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       position: relative;
       z-index: 2;
     }
@@ -449,28 +538,32 @@
 
     /* FOOTER */
     footer {
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 36, 0.45);
+      backdrop-filter: blur(12px);
       padding: 36px 0;
       text-align: center;
-      color: var(--text-secondary);
+      color: var(--text-light-muted);
       font-size: 0.9rem;
     }
 
     .footer-links {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 24px;
       margin-bottom: 14px;
     }
 
     .footer-links a {
-      color: var(--text-secondary);
+      color: var(--text-light-muted);
       text-decoration: none;
+      font-weight: 600;
       transition: color 0.2s;
     }
 
     .footer-links a:hover {
-      color: var(--accent-sky);
+      color: var(--gold-light);
     }
 
     @media (max-width: 768px) {
@@ -478,7 +571,15 @@
         display: none;
       }
       .hero {
-        padding: 64px 0 48px;
+        padding: 122px 0 48px;
+      }
+      .bali-cat {
+        width: 170px;
+        top: -98px;
+      }
+      .hero-glass-card {
+        padding: 64px 22px 38px;
+        border-radius: 24px;
       }
     }
   </style>
@@ -489,39 +590,45 @@
   <header>
     <div class="container nav-inner">
       <a href="#" class="logo">
-        <span class="logo-badge"></></span>
+        <span class="logo-badge">&lt;/&gt;</span>
         Álvaro Pérez
       </a>
       <nav class="nav-links">
         <a href="#proyectos">Proyectos</a>
         <a href="#servicios">Servicios</a>
         <a href="#contacto">Contacto</a>
-        <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20vi%20tu%20portafolio%20web%20y%20me%20interesa%20cotizar%20una%20p%C3%A1gina." target="_blank" rel="noopener" class="btn btn-orange">
+        <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20vi%20tu%20portafolio%20web%20y%20me%20interesa%20cotizar%20una%20p%C3%A1gina." target="_blank" rel="noopener" class="btn btn-copper">
           Cotizar por WhatsApp
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- HERO SECTION CON BALI COLGADO -->
   <main>
     <section class="hero">
       <div class="container">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          Disponible para nuevos proyectos en Santa Marta y Colombia
-        </div>
-        <h1>
-          Diseño y desarrollo páginas web <span class="highlight-word">rápidas</span> que convierten visitantes <span class="highlight-word">en clientes</span>
-        </h1>
-        <p>
-          Ayudo a negocios locales, profesionales y emprendedores a tener presencia digital de alto impacto, cargando en segundos y conectadas directo a su WhatsApp.
-        </p>
-        <div class="hero-actions">
-          <a href="#proyectos" class="btn btn-primary">Ver Proyectos y Demos</a>
-          <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-outline">
-            Hablar por WhatsApp (+57 312 438 5497)
-          </a>
+        <div class="hero-wrapper">
+          <img src="./bali.png" alt="Bali, el gato mascota de Álvaro Pérez" class="bali-cat" />
+
+          <div class="hero-glass-card">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              Disponible para nuevos proyectos en Santa Marta y Colombia
+            </div>
+            <h1>
+              Diseño y desarrollo páginas web <span class="highlight-word">rápidas</span> que convierten visitantes <span class="highlight-word">en clientes</span>
+            </h1>
+            <p>
+              Ayudo a negocios locales, profesionales y emprendedores a tener presencia digital de alto impacto, cargando en segundos y conectadas directo a su WhatsApp.
+            </p>
+            <div class="hero-actions">
+              <a href="#proyectos" class="btn btn-copper">Ver Proyectos y Demos</a>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-outline">
+                Hablar por WhatsApp (+57 312 438 5497)
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -532,7 +639,7 @@
         <div class="section-header">
           <span class="section-tag">Vitrina de Trabajo</span>
           <h2>Proyectos Reales y Modelos de Demostración</h2>
-          <p>Desde aplicaciones web funcionales hasta diseños listos para restaurantes, hoteles y empresas. Cualquier modelo puede adaptarse a la identidad de tu negocio.</p>
+          <p>Desde aplicaciones web funcionales hasta diseños listos para restaurantes, hoteles, agencias y empresas. Cualquier modelo puede adaptarse a la identidad de tu negocio.</p>
         </div>
 
         <div class="projects-grid">
@@ -570,7 +677,7 @@
                 <span class="tech-tag">Filtros JS</span>
                 <span class="tech-tag">WhatsApp Directo</span>
               </div>
-              <a href="https://alvaropjw-ai.github.io/demo-kyngtravels/" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+              <a href="https://alvaropjw-ai.github.io/demo-kyngtravels/" target="_blank" rel="noopener" class="btn btn-copper" style="width: 100%;">
                 Ver Demo en Vivo ↗
               </a>
             </div>
@@ -580,7 +687,7 @@
           <article class="project-card tilt-card">
             <div class="project-preview preview-brisa">
               <span class="project-badge">🍽️ Modelo Demo • Gastronomía</span>
-              <div class="preview-mockup-title">Brisa & Fuego</div>
+              <div class="preview-mockup-title">Brisa &amp; Fuego</div>
             </div>
             <div class="project-body">
               <h3>Landing Page para Restaurante</h3>
@@ -599,7 +706,7 @@
           <!-- PROYECTO 4: DEMO HOTEL -->
           <article class="project-card tilt-card">
             <div class="project-preview preview-tayrona">
-              <span class="project-badge">🌴 Modelo Demo • Turismo & Hoteles</span>
+              <span class="project-badge">🌴 Modelo Demo • Turismo &amp; Hoteles</span>
               <div class="preview-mockup-title">Casa Tayrona Boutique</div>
             </div>
             <div class="project-body">
@@ -681,7 +788,7 @@
             </div>
             <div>
               <span class="service-meta">⚡ Entrega: 4 a 7 días</span>
-              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20una%20Landing%20Page%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Cotizar Landing</a>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20una%20Landing%20Page%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-copper" style="width: 100%;">Cotizar Landing</a>
             </div>
           </div>
 
@@ -707,13 +814,13 @@
           <h2>¿Listo para darle una imagen profesional a tu negocio?</h2>
           <p>Escríbeme hoy mismo, cuéntame qué haces y te muestro sin compromiso cómo se vería tu página web funcionando.</p>
           <div class="cta-buttons">
-            <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quiero%20cotizar%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener" class="btn btn-orange">
+            <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quiero%20cotizar%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener" class="btn btn-copper">
               Escribir al WhatsApp (+57 312 438 5497)
             </a>
-            <a href="https://www.linkedin.com/in/alvaroperez-dev/" target="_blank" rel="noopener" class="btn btn-outline">
+            <a href="https://www.linkedin.com/in/alvaroperez-dev/" target="_blank" rel="noopener" class="btn btn-outline-light">
               Ver Perfil en LinkedIn
             </a>
-            <a href="mailto:Alvaropjw@gmail.com" class="btn btn-outline">
+            <a href="mailto:Alvaropjw@gmail.com" class="btn btn-outline-light">
               Alvaropjw@gmail.com
             </a>
           </div>
