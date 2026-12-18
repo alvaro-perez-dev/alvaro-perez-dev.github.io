@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Álvaro Pérez | Diseño y Desarrollo Web en Santa Marta y Colombia</title>
   <meta name="description" content="Diseño y desarrollo páginas web rápidas, modernas y optimizadas para convertir visitantes en clientes. Landing pages, portafolios y sitios corporativos." />
+  
+  <!-- Preload de las imágenes de Bali para que la animación no parpadee -->
+  <link rel="preload" href="./bali.png" as="image">
+  <link rel="preload" href="./bali-saludo.png" as="image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -189,7 +194,7 @@
       border-color: var(--gold-light);
     }
 
-    /* HERO CON BALI COLGADO SOBRE LA TARJETA DE VIDRIO */
+    /* HERO CON BALI ANIMADO COLGADO SOBRE LA TARJETA DE VIDRIO */
     .hero {
       padding: 150px 0 70px;
       text-align: center;
@@ -201,22 +206,77 @@
       margin: 0 auto;
     }
 
-    .bali-cat {
+    /* ANIMACIÓN Y ESTILOS DE BALI */
+    .bali-container {
       position: absolute;
       top: -124px;
       left: 50%;
       transform: translateX(-50%);
-      width: 215px;
-      height: auto;
       z-index: 15;
-      pointer-events: none;
-      user-select: none;
-      filter: drop-shadow(0 14px 20px rgba(15, 23, 36, 0.35));
-      transition: transform 0.35s ease;
+      cursor: pointer;
     }
 
-    .hero-wrapper:hover .bali-cat {
-      transform: translateX(-50%) translateY(-4px);
+    .bali-cat {
+      width: 215px;
+      height: auto;
+      pointer-events: auto;
+      user-select: none;
+      filter: drop-shadow(0 14px 20px rgba(15, 23, 36, 0.35));
+      /* Respiración natural constante */
+      animation: bali-breathe 4s ease-in-out infinite alternate;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Hover interactivo sobre Bali */
+    .bali-container:hover .bali-cat {
+      transform: scale(1.03) translateY(-3px);
+      filter: drop-shadow(0 18px 24px rgba(15, 23, 36, 0.45));
+    }
+
+    /* Globo de diálogo de miau */
+    .bali-bubble {
+      position: absolute;
+      top: -38px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: var(--copper);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(200, 109, 46, 0.4);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+      z-index: 20;
+    }
+
+    .bali-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: var(--copper) transparent;
+    }
+
+    .bali-bubble.show {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+    }
+
+    /* Keyframes de respiración sutil */
+    @keyframes bali-breathe {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        transform: translateY(2px) scale(0.99) rotate(0.5deg);
+      }
     }
 
     .hero-glass-card {
@@ -573,9 +633,12 @@
       .hero {
         padding: 122px 0 48px;
       }
-      .bali-cat {
+      .bali-container {
         width: 170px;
         top: -98px;
+      }
+      .bali-cat {
+        width: 170px;
       }
       .hero-glass-card {
         padding: 64px 22px 38px;
@@ -590,7 +653,7 @@
   <header>
     <div class="container nav-inner">
       <a href="#" class="logo">
-        <span class="logo-badge">&lt;/&gt;</span>
+        <span class="logo-badge"></></span>
         Álvaro Pérez
       </a>
       <nav class="nav-links">
@@ -604,12 +667,16 @@
     </div>
   </header>
 
-  <!-- HERO SECTION CON BALI COLGADO -->
+  <!-- HERO SECTION CON BALI ANIMADO COLGADO -->
   <main>
     <section class="hero">
       <div class="container">
         <div class="hero-wrapper">
-          <img src="./bali.png" alt="Bali, el gato mascota de Álvaro Pérez" class="bali-cat" />
+          <!-- Contenedor Interactivo de Bali -->
+          <div class="bali-container" id="bali-box">
+            <div class="bali-bubble" id="bali-text">¡Miau! 🐾</div>
+            <img src="./bali.png" alt="Bali, el gato mascota de Álvaro Pérez" class="bali-cat" id="bali-img" />
+          </div>
 
           <div class="hero-glass-card">
             <div class="status-pill">
@@ -687,7 +754,7 @@
           <article class="project-card tilt-card">
             <div class="project-preview preview-brisa">
               <span class="project-badge">🍽️ Modelo Demo • Gastronomía</span>
-              <div class="preview-mockup-title">Brisa &amp; Fuego</div>
+              <div class="preview-mockup-title">Brisa & Fuego</div>
             </div>
             <div class="project-body">
               <h3>Landing Page para Restaurante</h3>
@@ -706,7 +773,7 @@
           <!-- PROYECTO 4: DEMO HOTEL -->
           <article class="project-card tilt-card">
             <div class="project-preview preview-tayrona">
-              <span class="project-badge">🌴 Modelo Demo • Turismo &amp; Hoteles</span>
+              <span class="project-badge">🌴 Modelo Demo • Turismo & Hoteles</span>
               <div class="preview-mockup-title">Casa Tayrona Boutique</div>
             </div>
             <div class="project-body">
@@ -841,8 +908,73 @@
     </div>
   </footer>
 
-  <!-- SCRIPT PARA EFECTO 3D INTERACTIVO EN TARJETAS -->
+  <!-- SCRIPTS DE INTERACCIÓN Y ANIMACIÓN -->
   <script>
+    // Lógica interactiva de Bali
+    const baliBox = document.getElementById('bali-box');
+    const baliImg = document.getElementById('bali-img');
+    const baliText = document.getElementById('bali-text');
+
+    let isWinking = false;
+    let clickCount = 0;
+
+    // Función para activar el guiño y saludo
+    function activateWink() {
+      if (isWinking) return;
+      isWinking = true;
+      baliImg.src = './bali-saludo.png';
+      
+      setTimeout(() => {
+        // Solo vuelve al normal si no hay hover activo en ese momento
+        if (!baliBox.matches(':hover')) {
+          baliImg.src = './bali.png';
+          isWinking = false;
+        } else {
+          isWinking = false;
+        }
+      }, 1400);
+    }
+
+    // 1. Guiño espontáneo cada 6 segundos
+    setInterval(() => {
+      if (!baliBox.matches(':hover')) {
+        activateWink();
+      }
+    }, 6500);
+
+    // 2. Al pasar el mouse: guiña y saluda de inmediato
+    baliBox.addEventListener('mouseenter', () => {
+      baliImg.src = './bali-saludo.png';
+    });
+
+    baliBox.addEventListener('mouseleave', () => {
+      baliImg.src = './bali.png';
+      isWinking = false;
+    });
+
+    // 3. Al hacer clic: globo de diálogo interactivo
+    const frases = ["¡Miau! 🐾", "¡Hola! 👋", "¡Bienvenidos! 🏝️", "¡Purrr... 🧡", "¡Álvaro es el pro! 💻"];
+    baliBox.addEventListener('click', () => {
+      activateWink();
+      
+      // Cambia de frase cada clic
+      baliText.textContent = frases[clickCount % frases.length];
+      clickCount++;
+
+      baliText.classList.add('show');
+      
+      // Efecto de rebote extra en el gato
+      baliImg.style.transform = 'scale(1.1) translateY(-6px)';
+      setTimeout(() => {
+        baliImg.style.transform = '';
+      }, 250);
+
+      setTimeout(() => {
+        baliText.classList.remove('show');
+      }, 2200);
+    });
+
+    // Efecto 3D en las tarjetas de proyectos
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
