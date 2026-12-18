@@ -194,9 +194,9 @@
       border-color: var(--gold-light);
     }
 
-    /* HERO CON BALI ANIMADO COLGADO SOBRE LA TARJETA DE VIDRIO */
+    /* HERO CON BALI COLGADO JUSTO SOBRE EL BORDE SUPERIOR */
     .hero {
-      padding: 150px 0 70px;
+      padding: 188px 0 70px;
       text-align: center;
     }
 
@@ -206,37 +206,39 @@
       margin: 0 auto;
     }
 
-    /* ANIMACIÓN Y ESTILOS DE BALI */
+    /* ANIMACIÓN Y POSICIÓN EXACTA DE BALI */
     .bali-container {
       position: absolute;
-      top: -124px;
+      top: -158px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 15;
+      width: 215px;
+      z-index: 20;
       cursor: pointer;
     }
 
     .bali-cat {
+      display: block;
       width: 215px;
       height: auto;
       pointer-events: auto;
       user-select: none;
-      filter: drop-shadow(0 14px 20px rgba(15, 23, 36, 0.35));
-      /* Respiración natural constante */
+      transform-origin: 50% 74%;
+      filter: drop-shadow(0 12px 18px rgba(15, 23, 36, 0.32));
       animation: bali-breathe 4s ease-in-out infinite alternate;
       transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     /* Hover interactivo sobre Bali */
     .bali-container:hover .bali-cat {
-      transform: scale(1.03) translateY(-3px);
-      filter: drop-shadow(0 18px 24px rgba(15, 23, 36, 0.45));
+      transform: scale(1.03);
+      filter: drop-shadow(0 16px 22px rgba(15, 23, 36, 0.42));
     }
 
     /* Globo de diálogo de miau */
     .bali-bubble {
       position: absolute;
-      top: -38px;
+      top: -22px;
       left: 50%;
       transform: translateX(-50%) scale(0);
       background: var(--copper);
@@ -250,7 +252,7 @@
       pointer-events: none;
       opacity: 0;
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
-      z-index: 20;
+      z-index: 25;
     }
 
     .bali-bubble::after {
@@ -269,13 +271,13 @@
       opacity: 1;
     }
 
-    /* Keyframes de respiración sutil */
+    /* Respiración anclada al borde del recuadro para que nunca se despegue */
     @keyframes bali-breathe {
       0% {
-        transform: translateY(0) scale(1);
+        transform: scale(1) rotate(0deg);
       }
       100% {
-        transform: translateY(2px) scale(0.99) rotate(0.5deg);
+        transform: scale(1.015) rotate(0.6deg);
       }
     }
 
@@ -287,7 +289,7 @@
       -webkit-backdrop-filter: blur(22px);
       border: 1.5px solid var(--glass-border);
       border-radius: 30px;
-      padding: 78px 42px 54px;
+      padding: 58px 42px 54px;
       box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
@@ -417,7 +419,6 @@
       overflow: hidden;
     }
 
-    /* Cabeceras visuales de proyectos armonizadas con tu marca */
     .preview-slp {
       background: linear-gradient(135deg, #162232 0%, #26394F 65%, #3B5470 100%);
     }
@@ -631,17 +632,17 @@
         display: none;
       }
       .hero {
-        padding: 122px 0 48px;
+        padding: 152px 0 48px;
       }
       .bali-container {
         width: 170px;
-        top: -98px;
+        top: -125px;
       }
       .bali-cat {
         width: 170px;
       }
       .hero-glass-card {
-        padding: 64px 22px 38px;
+        padding: 50px 22px 38px;
         border-radius: 24px;
       }
     }
@@ -918,24 +919,20 @@
     let isWinking = false;
     let clickCount = 0;
 
-    // Función para activar el guiño y saludo
     function activateWink() {
       if (isWinking) return;
       isWinking = true;
       baliImg.src = './bali-saludo.png';
       
       setTimeout(() => {
-        // Solo vuelve al normal si no hay hover activo en ese momento
         if (!baliBox.matches(':hover')) {
           baliImg.src = './bali.png';
-          isWinking = false;
-        } else {
-          isWinking = false;
         }
+        isWinking = false;
       }, 1400);
     }
 
-    // 1. Guiño espontáneo cada 6 segundos
+    // 1. Guiño espontáneo cada 6.5 segundos
     setInterval(() => {
       if (!baliBox.matches(':hover')) {
         activateWink();
@@ -956,15 +953,11 @@
     const frases = ["¡Miau! 🐾", "¡Hola! 👋", "¡Bienvenidos! 🏝️", "¡Purrr... 🧡", "¡Álvaro es el pro! 💻"];
     baliBox.addEventListener('click', () => {
       activateWink();
-      
-      // Cambia de frase cada clic
       baliText.textContent = frases[clickCount % frases.length];
       clickCount++;
-
       baliText.classList.add('show');
-      
-      // Efecto de rebote extra en el gato
-      baliImg.style.transform = 'scale(1.1) translateY(-6px)';
+
+      baliImg.style.transform = 'scale(1.08)';
       setTimeout(() => {
         baliImg.style.transform = '';
       }, 250);
