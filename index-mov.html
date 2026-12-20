@@ -153,4 +153,866 @@
       box-shadow: 0 10px 24px rgba(22, 34, 50, 0.28);
     }
 
-    .btn-primary:hover
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--slate-mid), #1E2E42);
+      box-shadow: 0 14px 28px rgba(22, 34, 50, 0.38);
+    }
+
+    .btn-copper {
+      background: linear-gradient(135deg, var(--copper), var(--copper-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(200, 109, 46, 0.34);
+    }
+
+    .btn-copper:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(200, 109, 46, 0.48);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--slate-deep);
+      border: 1px solid rgba(22, 34, 50, 0.18);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--copper);
+      color: var(--copper-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--gold-light);
+    }
+
+    /* HERO CON BALI ANIMADO COLGADO SOBRE LA TARJETA DE VIDRIO */
+    .hero {
+      padding: 150px 0 70px;
+      text-align: center;
+    }
+
+    .hero-wrapper {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* ANIMACIÓN Y ESTILOS DE BALI */
+    .bali-container {
+      position: absolute;
+      top: -124px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      cursor: pointer;
+    }
+
+    .bali-cat {
+      width: 215px;
+      height: auto;
+      pointer-events: auto;
+      user-select: none;
+      filter: drop-shadow(0 14px 20px rgba(15, 23, 36, 0.35));
+      /* Respiración natural constante */
+      animation: bali-breathe 4s ease-in-out infinite alternate;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Hover interactivo sobre Bali */
+    .bali-container:hover .bali-cat {
+      transform: scale(1.03) translateY(-3px);
+      filter: drop-shadow(0 18px 24px rgba(15, 23, 36, 0.45));
+    }
+
+    /* Globo de diálogo de miau */
+    .bali-bubble {
+      position: absolute;
+      top: -38px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: var(--copper);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(200, 109, 46, 0.4);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+      z-index: 20;
+    }
+
+    .bali-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: var(--copper) transparent;
+    }
+
+    .bali-bubble.show {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+    }
+
+    /* Keyframes de respiración sutil */
+    @keyframes bali-breathe {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        transform: translateY(2px) scale(0.99) rotate(0.5deg);
+      }
+    }
+
+    .hero-glass-card {
+      position: relative;
+      z-index: 10;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 78px 42px 54px;
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200, 109, 46, 0.12);
+      border: 1px solid rgba(200, 109, 46, 0.35);
+      color: var(--copper-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.8vw, 3.55rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--slate-deep);
+      max-width: 780px;
+      margin: 0 auto 22px;
+    }
+
+    .highlight-word {
+      position: relative;
+      display: inline-block;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(200, 109, 46, 0.16), rgba(216, 164, 111, 0.28));
+      border-bottom: 3px solid var(--copper);
+      color: var(--slate-deep);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 630px;
+      margin: 0 auto 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+    }
+
+    .section-tag {
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 14px rgba(15, 23, 36, 0.25);
+    }
+
+    .section-header p {
+      color: var(--text-light-muted);
+      max-width: 620px;
+      font-size: 1.04rem;
+    }
+
+    /* GRID DE PROYECTOS VIDRIO CON EFECTO 3D */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 28px;
+      perspective: 1000px;
+    }
+
+    .project-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .project-card:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 24px 50px rgba(15, 23, 36, 0.38), 0 0 26px rgba(216, 164, 111, 0.24);
+    }
+
+    .project-preview {
+      height: 185px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cabeceras visuales de proyectos armonizadas con tu marca */
+    .preview-slp {
+      background: linear-gradient(135deg, #162232 0%, #26394F 65%, #3B5470 100%);
+    }
+    .preview-kyng {
+      background: linear-gradient(135deg, #0F5E59 0%, #177E75 55%, #C86D2E 100%);
+    }
+    .preview-brisa {
+      background: linear-gradient(135deg, #231915 0%, #8C421C 65%, #C86D2E 100%);
+    }
+    .preview-tayrona {
+      background: linear-gradient(135deg, #1C4B5A 0%, #2C7A7B 60%, #D8A46F 100%);
+    }
+    .preview-inet {
+      background: linear-gradient(135deg, #162232 0%, #334155 60%, #8C5830 100%);
+    }
+    .preview-asistente {
+      background: linear-gradient(135deg, #064e3b, #059669);
+    }
+
+    .project-badge {
+      align-self: flex-start;
+      background: rgba(22, 34, 50, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .preview-mockup-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .project-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-body h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+      margin-bottom: 10px;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tech-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--copper-dark);
+      background: rgba(200, 109, 46, 0.12);
+      border: 1px solid rgba(200, 109, 46, 0.22);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* SERVICIOS VIDRIO */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .glow-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 28px;
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .glow-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--copper);
+      box-shadow: 0 24px 45px rgba(15, 23, 36, 0.35), 0 0 28px rgba(200, 109, 46, 0.24);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(200, 109, 46, 0.16), rgba(216, 164, 111, 0.26));
+      border: 1px solid rgba(200, 109, 46, 0.25);
+      color: var(--copper-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .glow-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+      margin-bottom: 10px;
+    }
+
+    .glow-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .service-meta {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--copper-dark);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* BANNER FINAL DE CONTACTO */
+    .cta-box {
+      position: relative;
+      border-radius: 28px;
+      padding: 58px 34px;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(22, 34, 50, 0.92) 0%, rgba(38, 57, 79, 0.9) 55%, rgba(166, 83, 30, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(238, 212, 183, 0.38);
+      box-shadow: 0 26px 60px rgba(10, 16, 26, 0.45);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-box p {
+      color: #E2E8F0;
+      max-width: 600px;
+      margin: 0 auto 32px;
+      font-size: 1.06rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 36, 0.45);
+      backdrop-filter: blur(12px);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-light-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      color: var(--text-light-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+      .hero {
+        padding: 122px 0 48px;
+      }
+      .bali-container {
+        width: 170px;
+        top: -98px;
+      }
+      .bali-cat {
+        width: 170px;
+      }
+      .hero-glass-card {
+        padding: 64px 22px 38px;
+        border-radius: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge"></></span>
+        Álvaro Pérez
+      </a>
+      <nav class="nav-links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20vi%20tu%20portafolio%20web%20y%20me%20interesa%20cotizar%20una%20p%C3%A1gina." target="_blank" rel="noopener" class="btn btn-copper">
+          Cotizar por WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION CON BALI ANIMADO COLGADO -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-wrapper">
+          <!-- Contenedor Interactivo de Bali -->
+          <div class="bali-container" id="bali-box">
+            <div class="bali-bubble" id="bali-text">¡Miau! 🐾</div>
+            <img src="./bali.png" alt="Bali, el gato mascota de Álvaro Pérez" class="bali-cat" id="bali-img" />
+          </div>
+
+          <div class="hero-glass-card">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              Disponible para nuevos proyectos en Santa Marta y Colombia
+            </div>
+            <h1>
+              Diseño y desarrollo páginas web <span class="highlight-word">rápidas</span> que convierten visitantes <span class="highlight-word">en clientes</span>
+            </h1>
+            <p>
+              Ayudo a negocios locales, profesionales y emprendedores a tener presencia digital de alto impacto, cargando en segundos y conectadas directo a su WhatsApp.
+            </p>
+            <div class="hero-actions">
+              <a href="#proyectos" class="btn btn-copper">Ver Proyectos y Demos</a>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-outline">
+                Hablar por WhatsApp (+57 312 438 5497)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VITRINA DE PROYECTOS -->
+    <section id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Vitrina de Trabajo</span>
+          <h2>Proyectos Reales y Modelos de Demostración</h2>
+          <p>Desde aplicaciones web funcionales hasta diseños listos para restaurantes, hoteles, agencias y empresas. Cualquier modelo puede adaptarse a la identidad de tu negocio.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROYECTO 1: SIN LETRA PEQUEÑA -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-slp">
+              <span class="project-badge">🟢 App Web en Vivo</span>
+              <div class="preview-mockup-title">Sin Letra Pequeña</div>
+            </div>
+            <div class="project-body">
+              <h3>comprainteligente.me</h3>
+              <p>Plataforma web interactiva con calculadoras financieras en tiempo real, simuladores de abono a capital y guías claras para tomar decisiones inteligentes.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Web App</span>
+                <span class="tech-tag">Lógica Interactiva</span>
+                <span class="tech-tag">Dominio Propio</span>
+              </div>
+              <a href="https://comprainteligente.me" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+                Visitar Sitio en Vivo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 2: DEMO KYNGTRAVELS -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-kyng">
+              <span class="project-badge">🟢 Demo en Vivo • Agencia de Viajes</span>
+              <div class="preview-mockup-title">Kyngtravels</div>
+            </div>
+            <div class="project-body">
+              <h3>Catálogo Interactivo de Tours</h3>
+              <p>Catálogo web móvil diseñado para agencia de viajes en Santa Marta. Incluye filtros por categoría y botones de reserva inteligente directo a WhatsApp.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Catálogo Móvil</span>
+                <span class="tech-tag">Filtros JS</span>
+                <span class="tech-tag">WhatsApp Directo</span>
+              </div>
+              <a href="https://alvaro-perez-dev.github.io/demo-kyngtravels/" target="_blank" rel="noopener" class="btn btn-copper" style="width: 100%;">
+                Ver Demo en Vivo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 3: DEMO RESTAURANTE -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-brisa">
+              <span class="project-badge">🍽️ Modelo Demo • Gastronomía</span>
+              <div class="preview-mockup-title">Brisa & Fuego</div>
+            </div>
+            <div class="project-body">
+              <h3>Landing Page para Restaurante</h3>
+              <p>Diseño editorial oscuro de alto contraste para gastronomía costeña. Incluye carta digital destacada, horarios, ubicación y reservas en un clic por WhatsApp.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Landing Page</span>
+                <span class="tech-tag">Carta Digital</span>
+                <span class="tech-tag">Reservas WhatsApp</span>
+              </div>
+              <a href="./demo-restaurante/index.html" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">
+                Ver Demo Restaurante ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 4: DEMO HOTEL -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-tayrona">
+              <span class="project-badge">🌴 Modelo Demo • Turismo & Hoteles</span>
+              <div class="preview-mockup-title">Casa Tayrona Boutique</div>
+            </div>
+            <div class="project-body">
+              <h3>Web para Hotel Boutique y Turismo</h3>
+              <p>Estética luminosa estilo Resort Editorial para alojamiento y experiencias. Muestra suites, tarifas, tours locales y reserva directa sin pagar comisiones.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Resort Editorial</span>
+                <span class="tech-tag">Catálogo Suites</span>
+                <span class="tech-tag">Conversión Directa</span>
+              </div>
+              <a href="./demo-hotel/index.html" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">
+                Ver Demo Hotel ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 5: INET DIGITAL -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-inet">
+              <span class="project-badge">🚀 Proyecto Corporativo</span>
+              <div class="preview-mockup-title">Inet Digital</div>
+            </div>
+            <div class="project-body">
+              <h3>Sitio Corporativo y Servicios</h3>
+              <p>Desarrollo de identidad web empresarial enfocada en presentación clara de servicios, confianza profesional y captación rápida de clientes B2B.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Sitio Corporativo</span>
+                <span class="tech-tag">UI/UX Moderno</span>
+                <span class="tech-tag">Próximo Lanzamiento</span>
+              </div>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quisiera%20ver%20una%20muestra%20de%20un%20sitio%20corporativo%20como%20Inet%20Digital." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">
+                Solicitar Muestra Similar
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 6: ASISTENTE CERTIFICADO -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-asistente">
+              <span class="project-badge">App IA en Vivo</span>
+              <div class="preview-mockup-title">Asistente Certificado</div>
+            </div>
+            <div class="project-body">
+              <h3>Agente de IA con Accesibilidad LSC</h3>
+              <p>Asistente web conversacional construido con Python (Flask) y la API de Gemini para orientar sobre el Certificado de Discapacidad en Colombia. Incluye Modo Glosas (LSC), lectura en voz alta y panel administrativo protegido.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Python + Flask</span>
+                <span class="tech-tag">Gemini API</span>
+                <span class="tech-tag">Accesibilidad LSC</span>
+              </div>
+              <a href="https://asistente-certificado-discapacidad.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+                Ver App en Vivo ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Soluciones a tu Medida</span>
+          <h2>¿Qué puedo construir para tu negocio?</h2>
+          <p>Páginas web ligeras, adaptadas 100% a celulares y diseñadas para que tus clientes te contacten sin fricción.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="glow-card">
+            <div>
+              <div class="service-icon">🔗</div>
+              <h3>Página de Enlaces Pro</h3>
+              <p>Ideal para tu biografía de Instagram o TikTok. Reúne tus redes, catálogo y botón directo de WhatsApp con tu propia marca.</p>
+            </div>
+            <div>
+              <span class="service-meta">⚡ Entrega rápida: 1 a 2 días</span>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20una%20P%C3%A1gina%20de%20Enlaces%20Pro." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Consultar</a>
+            </div>
+          </div>
+
+          <div class="glow-card">
+            <div>
+              <div class="service-icon">💼</div>
+              <h3>Portafolio Profesional</h3>
+              <p>Para médicos, abogados, asesores, arquitectos o creadores que necesitan proyectar autoridad y mostrar sus casos de éxito.</p>
+            </div>
+            <div>
+              <span class="service-meta">⚡ Entrega: 3 a 5 días</span>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20un%20Portafolio%20Profesional." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Consultar</a>
+            </div>
+          </div>
+
+          <div class="glow-card">
+            <div>
+              <div class="service-icon">🎯</div>
+              <h3>Landing Page de Ventas</h3>
+              <p>Una página enfocada en vender un producto, llenar citas o recibir reservas de restaurante/hotel directamente en tu WhatsApp.</p>
+            </div>
+            <div>
+              <span class="service-meta">⚡ Entrega: 4 a 7 días</span>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20una%20Landing%20Page%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-copper" style="width: 100%;">Cotizar Landing</a>
+            </div>
+          </div>
+
+          <div class="glow-card">
+            <div>
+              <div class="service-icon">🏢</div>
+              <h3>Sitio Web Informativo</h3>
+              <p>Web completa de 4 a 6 secciones para empresas consolidadas: quiénes somos, servicios detallados, galería, ubicación y contacto.</p>
+            </div>
+            <div>
+              <span class="service-meta">⚡ Entrega: 7 a 12 días</span>
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20un%20Sitio%20Web%20Informativo%20completo." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Consultar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO FINAL -->
+    <section id="contacto">
+      <div class="container">
+        <div class="cta-box">
+          <h2>¿Listo para darle una imagen profesional a tu negocio?</h2>
+          <p>Escríbeme hoy mismo, cuéntame qué haces y te muestro sin compromiso cómo se vería tu página web funcionando.</p>
+          <div class="cta-buttons">
+            <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20quiero%20cotizar%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener" class="btn btn-copper">
+              Escribir al WhatsApp (+57 312 438 5497)
+            </a>
+            <a href="https://www.linkedin.com/in/alvaroperez-dev/" target="_blank" rel="noopener" class="btn btn-outline-light">
+              Ver Perfil en LinkedIn
+            </a>
+            <a href="mailto:alvaroenriquedev@gmail.com" class="btn btn-outline-light">
+              alvaroenriquedev@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/alvaro-perez-dev" target="_blank" rel="noopener">GitHub (@alvaro-perez-dev)</a>
+        <a href="https://www.linkedin.com/in/alvaroperez-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://comprainteligente.me" target="_blank" rel="noopener">Sin Letra Pequeña</a>
+      </div>
+      <p>© 2026 Álvaro Pérez — Diseño y Desarrollo Web • Santa Marta, Colombia.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS DE INTERACCIÓN Y ANIMACIÓN -->
+  <script>
+    // Lógica interactiva de Bali
+    const baliBox = document.getElementById('bali-box');
+    const baliImg = document.getElementById('bali-img');
+    const baliText = document.getElementById('bali-text');
+
+    let isWinking = false;
+    let clickCount = 0;
+
+    // Función para activar el guiño y saludo
+    function activateWink() {
+      if (isWinking) return;
+      isWinking = true;
+      baliImg.src = './bali-saludo.png';
+      
+      setTimeout(() => {
+        // Solo vuelve al normal si no hay hover activo en ese momento
+        if (!baliBox.matches(':hover')) {
+          baliImg.src = './bali.png';
+          isWinking = false;
+        } else {
+          isWinking = false;
+        }
+      }, 1400);
+    }
+
+    // 1. Guiño espontáneo cada 6 segundos
+    setInterval(() => {
+      if (!baliBox.matches(':hover')) {
+        activateWink();
+      }
+    }, 6500);
+
+    // 2. Al pasar el mouse: guiña y saluda de inmediato
+    baliBox.addEventListener('mouseenter', () => {
+      baliImg.src = './bali-saludo.png';
+    });
+
+    baliBox.addEventListener('mouseleave', () => {
+      baliImg.src = './bali.png';
+      isWinking = false;
+    });
+
+    // 3. Al hacer clic: globo de diálogo interactivo
+    const frases = ["¡Miau! 🐾", "¡Hola! 👋", "¡Bienvenidos! 🏝️", "¡Purrr... 🧡", "¡Álvaro es el pro! 💻"];
+    baliBox.addEventListener('click', () => {
+      activateWink();
+      
+      // Cambia de frase cada clic
+      baliText.textContent = frases[clickCount % frases.length];
+      clickCount++;
+
+      baliText.classList.add('show');
+      
+      // Efecto de rebote extra en el gato
+      baliImg.style.transform = 'scale(1.1) translateY(-6px)';
+      setTimeout(() => {
+        baliImg.style.transform = '';
+      }, 250);
+
+      setTimeout(() => {
+        baliText.classList.remove('show');
+      }, 2200);
+    });
+
+    // Efecto 3D en las tarjetas de proyectos
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -4;
+        const rotateY = ((x - centerX) / centerX) * 4;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+  </script>
+</body>
+</html>
