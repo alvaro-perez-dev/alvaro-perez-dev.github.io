@@ -4,352 +4,700 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Casa Tayrona Boutique — Hotel Ecológico Frente al Mar en Santa Marta</title>
+  <meta name="description" content="Santuario eco-boutique frente al mar Caribe en Santa Marta. Reserva directa sin comisiones con atención inmediata por WhatsApp.">
+  <meta property="og:title" content="Casa Tayrona Boutique — Hotel Ecológico en Santa Marta">
+  <meta property="og:description" content="Despierta donde la Sierra Nevada se encuentra con el mar. Reserva directa sin comisiones por WhatsApp.">
+  <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
+  <script id="tailwind-config">
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            'warm-sand': '#FAF8F5', 'pure-white': '#FFFFFF', 'deep-navy': '#0F172A',
-            'caribbean-turquoise': '#0284C7', 'caribbean-turquoise-deep': '#006398',
-            'caribbean-tint': '#E7F2FF', 'emerald-tint': '#E6F6EF', 'emerald-deep': '#047857',
-            'sand-muted': '#F2F0ED', 'sand-border': '#E4E2DF', 'slate-muted': '#475569', 'star-gold': '#D97706'
+            'warm-sand': '#FAF8F5',
+            'pure-white': '#FFFFFF',
+            'deep-navy': '#0F172A',
+            'jungle-emerald': '#059669',
+            'caribbean-turquoise': '#0284C7',
+            'caribbean-turquoise-deep': '#006398',
+            'caribbean-tint': '#E7F2FF',
+            'emerald-tint': '#E6F6EF',
+            'emerald-deep': '#047857',
+            'sand-muted': '#F2F0ED',
+            'sand-border': '#E4E2DF',
+            'slate-muted': '#475569',
+            'slate-subtle': '#64748B',
+            'star-gold': '#D97706',
           },
           fontFamily: {
-            'display': ['"Bodoni Moda"', 'serif'], 'headline': ['"Bodoni Moda"', 'serif'],
-            'body': ['"Raleway"', 'sans-serif'], 'mono': ['"Source Code Pro"', 'monospace']
-          }
-        }
-      }
+            'display': ['"Bodoni Moda"', 'serif'],
+            'headline': ['"Bodoni Moda"', 'serif'],
+            'title': ['"Raleway"', 'sans-serif'],
+            'body': ['"Raleway"', 'sans-serif'],
+            'label': ['"Raleway"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
     };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,1&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .lang-btn.active {
+      background-color: #006398;
+      color: #FFFFFF;
+    }
+  </style>
 </head>
-<body class="bg-warm-sand text-deep-navy font-body antialiased">
+<body class="bg-warm-sand text-deep-navy font-body antialiased selection:bg-caribbean-tint selection:text-deep-navy">
   <div class="min-h-screen flex flex-col">
 
-    <!-- Navbar -->
+    <!-- 1. Barra Superior con Selector de Idioma ES / EN / PT -->
     <header class="sticky top-0 z-40 bg-warm-sand/95 backdrop-blur-md border-b border-sand-border">
-      <div class="max-w-7xl mx-auto px-6 md:px-8 py-4 flex items-center justify-between gap-4">
-        <a href="#inicio" class="flex items-center gap-2.5">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-3.5 flex items-center justify-between gap-3">
+        <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
           <span class="hidden sm:flex w-9 h-9 rounded-full bg-emerald-tint items-center justify-center text-emerald-deep">
-            <span class="material-symbols-outlined text-lg">spa</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">spa</span>
           </span>
-          <span class="font-headline text-2xl font-semibold text-deep-navy tracking-tight">Casa Tayrona</span>
+          <span class="font-headline text-xl md:text-2xl font-semibold text-deep-navy tracking-tight">Casa Tayrona</span>
         </a>
-        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-deep-navy">
-          <a href="#habitaciones" class="hover:text-caribbean-turquoise-deep transition-colors">Habitaciones</a>
-          <a href="#experiencias" class="hover:text-caribbean-turquoise-deep transition-colors">Experiencias</a>
-          <a href="#galeria" class="hover:text-caribbean-turquoise-deep transition-colors">Galería</a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7">
+          <a href="#habitaciones" data-i18n="nav_rooms" class="font-label text-sm font-semibold text-deep-navy hover:text-caribbean-turquoise-deep transition-colors">Habitaciones</a>
+          <a href="#experiencias" data-i18n="nav_exp" class="font-label text-sm font-semibold text-deep-navy hover:text-caribbean-turquoise-deep transition-colors">Experiencias</a>
+          <a href="#galeria" data-i18n="nav_gallery" class="font-label text-sm font-semibold text-deep-navy hover:text-caribbean-turquoise-deep transition-colors">Galería</a>
+          <a href="#resenas" data-i18n="nav_reviews" class="font-label text-sm font-semibold text-deep-navy hover:text-caribbean-turquoise-deep transition-colors">Reseñas</a>
         </nav>
-        <a href="#consulta-rapida" class="inline-flex items-center justify-center rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white text-sm font-semibold px-5 py-2.5 transition-colors">
-          Consultar Disponibilidad
-        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Selector de Idioma -->
+          <div class="inline-flex items-center bg-pure-white border border-sand-border rounded-full p-0.5 shadow-sm" role="group" aria-label="Idioma">
+            <button type="button" data-lang="es" class="lang-btn active px-2.5 py-1 rounded-full text-xs font-bold text-deep-navy transition-colors">ES</button>
+            <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-deep-navy transition-colors">EN</button>
+            <button type="button" data-lang="pt" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-deep-navy transition-colors">PT</button>
+          </div>
+
+          <a href="#consulta-rapida" class="hidden sm:inline-flex items-center justify-center rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white px-5 py-2.5 text-sm font-semibold transition-colors">
+            <span data-i18n="nav_cta">Consultar</span>
+          </a>
+        </div>
       </div>
     </header>
 
     <main class="flex-1">
+      <!-- 2. Hero Section Inmersivo -->
+      <section id="inicio" class="relative pt-4 md:pt-6 pb-16 md:pb-24">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="relative rounded-3xl overflow-hidden shadow-lg bg-deep-navy min-h-[500px] md:min-h-[600px] flex flex-col justify-end">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=85" alt="Terraza y piscina infinita de Casa Tayrona Boutique frente al mar Caribe" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-navy/85 via-deep-navy/45 to-deep-navy/15" aria-hidden="true"></div>
 
-      <!-- Hero -->
-      <section id="inicio" class="pt-6 pb-16 md:pb-24">
-        <div class="max-w-7xl mx-auto px-6 md:px-8">
-          <div class="relative rounded-3xl overflow-hidden shadow-xl bg-deep-navy min-h-[520px] md:min-h-[580px] flex flex-col justify-end">
-            <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=85" alt="Piscina infinita frente al mar Caribe" class="absolute inset-0 w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-deep-navy/85 via-deep-navy/40 to-transparent"></div>
-            <div class="relative z-10 p-6 md:p-12 flex flex-col gap-5 max-w-4xl">
-              <div class="inline-flex items-center gap-2 self-start rounded-full bg-pure-white/95 px-4 py-1.5">
-                <span class="material-symbols-outlined text-base text-emerald-deep">eco</span>
-                <span class="text-xs font-bold text-deep-navy uppercase tracking-wider">Parque Tayrona · Santa Marta</span>
+            <div class="relative z-10 p-6 md:p-12 pb-16 md:pb-20 flex flex-col gap-5 max-w-4xl">
+              <div class="inline-flex items-center gap-2 self-start rounded-full bg-pure-white/95 px-4 py-1.5 shadow-sm">
+                <span class="material-symbols-outlined text-sm text-emerald-deep" aria-hidden="true">eco</span>
+                <span data-i18n="hero_badge" class="font-label text-xs font-semibold text-deep-navy uppercase tracking-wider">Parque Tayrona · Santa Marta</span>
               </div>
-              <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-pure-white leading-tight">
+
+              <h1 data-i18n="hero_title" class="font-display text-3xl sm:text-4xl md:text-6xl font-semibold text-pure-white leading-tight text-balance">
                 Despierta donde la Sierra Nevada se encuentra con el mar
               </h1>
-              <p class="text-base md:text-lg text-warm-sand max-w-2xl leading-relaxed">
-                Un santuario eco-boutique frente al mar Caribe. Nueve refugios privados diseñados con maderas nobles, silencio tropical y hospitalidad directa sin intermediarios.
+
+              <p data-i18n="hero_sub" class="font-body text-base md:text-lg text-warm-sand max-w-2xl leading-relaxed">
+                Un santuario eco-boutique frente al mar Caribe. Nueve refugios privados diseñados con maderas nobles, silencio tropical y hospitalidad directa sin comisiones.
               </p>
             </div>
           </div>
 
-          <!-- Barra rápida -->
-          <div id="consulta-rapida" class="relative z-20 -mt-8 md:-mt-12 mx-auto max-w-5xl bg-pure-white rounded-2xl border border-sand-border shadow-lg p-6">
-            <div class="grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-4 items-end">
+          <!-- Barra rápida de consulta conectada a WhatsApp -->
+          <div id="consulta-rapida" class="relative z-20 -mt-10 md:-mt-12 mx-auto max-w-5xl bg-pure-white rounded-2xl border border-sand-border shadow-lg p-5 md:p-6">
+            <form id="quick-inquiry-form" class="grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-4 items-end">
               <label class="flex flex-col gap-1.5">
-                <span class="text-xs font-bold text-slate-muted uppercase tracking-wider">Check-in</span>
-                <input type="date" value="2026-12-20" class="w-full rounded-xl bg-warm-sand border border-sand-border px-3 py-2.5 text-sm text-deep-navy">
+                <span data-i18n="form_checkin" class="font-label text-xs font-semibold text-slate-muted uppercase tracking-wider">Check-in</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-lg text-emerald-deep absolute left-3 pointer-events-none">calendar_today</span>
+                  <input id="checkin-input" type="date" value="2026-12-28" class="w-full rounded-xl bg-warm-sand border border-sand-border pl-10 pr-3 py-2.5 text-sm text-deep-navy focus:border-caribbean-turquoise focus:ring-caribbean-turquoise">
+                </div>
               </label>
+
               <label class="flex flex-col gap-1.5">
-                <span class="text-xs font-bold text-slate-muted uppercase tracking-wider">Check-out</span>
-                <input type="date" value="2026-12-24" class="w-full rounded-xl bg-warm-sand border border-sand-border px-3 py-2.5 text-sm text-deep-navy">
+                <span data-i18n="form_checkout" class="font-label text-xs font-semibold text-slate-muted uppercase tracking-wider">Check-out</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-lg text-emerald-deep absolute left-3 pointer-events-none">event_available</span>
+                  <input id="checkout-input" type="date" value="2027-01-02" class="w-full rounded-xl bg-warm-sand border border-sand-border pl-10 pr-3 py-2.5 text-sm text-deep-navy focus:border-caribbean-turquoise focus:ring-caribbean-turquoise">
+                </div>
               </label>
+
               <label class="flex flex-col gap-1.5">
-                <span class="text-xs font-bold text-slate-muted uppercase tracking-wider">Huéspedes</span>
-                <select class="w-full rounded-xl bg-warm-sand border border-sand-border px-3 py-2.5 text-sm text-deep-navy">
-                  <option>2 huéspedes</option>
-                  <option>3 huéspedes</option>
-                  <option>4 huéspedes</option>
-                  <option>6 huéspedes (Villa)</option>
-                </select>
+                <span data-i18n="form_guests" class="font-label text-xs font-semibold text-slate-muted uppercase tracking-wider">Huéspedes</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-lg text-emerald-deep absolute left-3 pointer-events-none">group</span>
+                  <select id="guests-select" class="w-full rounded-xl bg-warm-sand border border-sand-border pl-10 pr-3 py-2.5 text-sm text-deep-navy focus:border-caribbean-turquoise focus:ring-caribbean-turquoise">
+                    <option value="2" data-i18n="opt_2">2 huéspedes</option>
+                    <option value="3" data-i18n="opt_3">3 huéspedes</option>
+                    <option value="4" data-i18n="opt_4">4 huéspedes</option>
+                    <option value="6" data-i18n="opt_6">6 huéspedes (Villa)</option>
+                  </select>
+                </div>
               </label>
-              <a href="https://wa.me/573124385497?text=Hola%20Casa%20Tayrona%20Boutique%2C%20quisiera%20consultar%20disponibilidad" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white text-sm font-semibold px-6 py-3 transition-colors">
-                <span class="material-symbols-outlined text-lg">chat</span>
-                <span>Consultar por WhatsApp</span>
-              </a>
-            </div>
+
+              <button id="hero-whatsapp-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white px-6 py-3 text-sm font-semibold transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+                <span data-i18n="form_btn">Consultar por WhatsApp</span>
+              </button>
+            </form>
           </div>
         </div>
       </section>
 
-      <!-- Nuestras Suites -->
-      <section id="habitaciones" class="py-16">
-        <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <!-- 3. Nuestras Suites -->
+      <section id="habitaciones" class="py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div class="max-w-2xl flex flex-col gap-2">
-              <span class="text-xs font-bold text-emerald-deep uppercase tracking-wider">Alojamiento Eco-Boutique</span>
-              <h2 class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy">Nuestras Suites</h2>
-              <p class="text-sm md:text-base text-slate-muted leading-relaxed">
-                Cada espacio está diseñado para integrarse con la brisa marina y la vegetación nativa del Tayrona, ofreciendo descanso absoluto y conectividad de alta velocidad.
+              <span data-i18n="suites_tag" class="font-label text-xs font-semibold text-emerald-deep uppercase tracking-wider">Alojamiento Eco-Boutique</span>
+              <h2 data-i18n="suites_title" class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy">Nuestras Suites</h2>
+              <p data-i18n="suites_sub" class="text-slate-muted text-base leading-relaxed">
+                Cada espacio ha sido concebido para integrarse con la brisa marina y la vegetación nativa del Tayrona, ofreciendo descanso absoluto y conectividad de alta velocidad.
               </p>
             </div>
-            <div class="inline-flex items-center gap-2 rounded-full bg-pure-white border border-sand-border px-4 py-2 self-start md:self-auto">
-              <span class="material-symbols-outlined text-lg text-emerald-deep">verified</span>
-              <span class="text-xs font-semibold text-deep-navy">Desayuno artesanal y Wi-Fi Starlink incluidos</span>
+            <div class="inline-flex items-center gap-2 rounded-full bg-pure-white border border-sand-border px-4 py-2 self-start md:self-auto shadow-sm">
+              <span class="material-symbols-outlined text-lg text-emerald-deep" aria-hidden="true">verified</span>
+              <span data-i18n="suites_perk" class="text-xs sm:text-sm font-medium text-deep-navy">Desayuno artesanal y Wi-Fi Starlink incluidos</span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             <!-- Suite 1 -->
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div class="relative aspect-[4/3] overflow-hidden bg-sand-muted">
-                  <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=85" alt="Suite Vista al Mar" class="w-full h-full object-cover">
-                  <span class="text-xs font-bold bg-pure-white text-deep-navy px-3 py-1 rounded-full absolute top-4 left-4 shadow-sm">Frente al Mar</span>
+                  <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Suite Vista al Mar con cama king en lino blanco y terraza privada" class="w-full h-full object-cover">
+                  <span data-i18n="s1_badge" class="text-xs font-semibold bg-pure-white text-deep-navy px-3 py-1 rounded-full absolute top-4 left-4 shadow-sm">Frente al Mar</span>
                 </div>
-                <div class="p-6 flex flex-col gap-3">
-                  <h3 class="font-headline text-2xl font-semibold text-deep-navy">Suite Vista al Mar</h3>
-                  <p class="text-xs font-semibold text-slate-muted">Capacidad: 2 huéspedes · 58 m² · Terraza panorámica</p>
-                  <p class="text-sm text-slate-muted leading-relaxed">Despierta frente al horizonte turquesa con ventanales de piso a techo, lencería orgánica y brisa constante del Caribe.</p>
-                  <ul class="flex flex-col gap-2 pt-2 text-xs font-medium text-deep-navy">
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">satellite_alt</span>Wi-Fi Starlink de alta velocidad</li>
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">restaurant</span>Desayuno tropical incluido</li>
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">pool</span>Acceso directo a piscina infinita</li>
+                <div class="p-6 flex flex-col gap-4">
+                  <header>
+                    <h3 data-i18n="s1_title" class="font-headline text-2xl font-semibold text-deep-navy">Suite Vista al Mar</h3>
+                    <p data-i18n="s1_meta" class="text-xs font-medium text-slate-muted mt-1">Capacidad: 2 huéspedes · 58 m² · Terraza panorámica</p>
+                  </header>
+                  <p data-i18n="s1_desc" class="text-sm text-slate-muted leading-relaxed">
+                    Despierta frente al horizonte turquesa con ventanales de piso a techo, lencería orgánica y brisa constante del Caribe.
+                  </p>
+                  <ul class="flex flex-col gap-2 pt-1 text-sm text-deep-navy">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">satellite_alt</span><span data-i18n="feat_wifi">Wi-Fi Starlink de alta velocidad</span></li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">restaurant</span><span data-i18n="feat_breakfast">Desayuno tropical incluido</span></li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">pool</span><span data-i18n="feat_pool">Acceso directo a piscina infinita</span></li>
                   </ul>
                 </div>
               </div>
-              <div class="p-6 pt-4 border-t border-sand-border flex items-center justify-between gap-4">
-                <div>
-                  <span class="block text-xs text-slate-muted">Desde</span>
-                  <span class="font-mono text-sm font-semibold text-deep-navy">$1.280.000 COP / noche</span>
+              <footer class="p-6 pt-4 border-t border-sand-border flex items-center justify-between gap-4">
+                <div class="flex flex-col">
+                  <span data-i18n="price_from" class="text-xs font-semibold text-slate-muted">Desde</span>
+                  <span class="font-mono text-sm font-semibold text-deep-navy">$1.280.000 COP</span>
                 </div>
-                <a href="https://wa.me/573124385497?text=Hola%20Casa%20Tayrona%2C%20quiero%20reservar%20la%20Suite%20Vista%20al%20Mar" target="_blank" rel="noopener noreferrer" class="rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white text-sm font-semibold px-4 py-2 transition-colors">Reservar</a>
-              </div>
+                <button type="button" data-suite="Suite Vista al Mar" data-price="$1.280.000 COP" class="suite-book-btn inline-flex items-center justify-center rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white px-5 py-2.5 text-sm font-semibold transition-colors">
+                  <span data-i18n="btn_book">Reservar</span>
+                </button>
+              </footer>
             </article>
 
             <!-- Suite 2 -->
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div class="relative aspect-[4/3] overflow-hidden bg-sand-muted">
-                  <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=85" alt="Bungalow Selva Privada" class="w-full h-full object-cover">
-                  <span class="text-xs font-bold bg-emerald-tint text-emerald-deep px-3 py-1 rounded-full absolute top-4 left-4 shadow-sm">Inmersión Natural</span>
+                  <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" alt="Bungalow Selva Privada rodeado de vegetación tropical" class="w-full h-full object-cover">
+                  <span data-i18n="s2_badge" class="text-xs font-semibold bg-emerald-tint text-emerald-deep px-3 py-1 rounded-full absolute top-4 left-4 shadow-sm">Inmersión Natural</span>
                 </div>
-                <div class="p-6 flex flex-col gap-3">
-                  <h3 class="font-headline text-2xl font-semibold text-deep-navy">Bungalow Selva Privada</h3>
-                  <p class="text-xs font-semibold text-slate-muted">Capacidad: 2 huéspedes · 64 m² · Ducha exterior</p>
-                  <p class="text-sm text-slate-muted leading-relaxed">Rodeado de heliconias y cantos de aves de la Sierra Nevada, con deck privado, hamaca artesanal y tina en piedra natural.</p>
-                  <ul class="flex flex-col gap-2 pt-2 text-xs font-medium text-deep-navy">
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">satellite_alt</span>Wi-Fi Starlink de alta velocidad</li>
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">restaurant</span>Desayuno tropical incluido</li>
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">pool</span>Acceso directo a piscina infinita</li>
+                <div class="p-6 flex flex-col gap-4">
+                  <header>
+                    <h3 data-i18n="s2_title" class="font-headline text-2xl font-semibold text-deep-navy">Bungalow Selva Privada</h3>
+                    <p data-i18n="s2_meta" class="text-xs font-medium text-slate-muted mt-1">Capacidad: 2 huéspedes · 64 m² · Ducha exterior</p>
+                  </header>
+                  <p data-i18n="s2_desc" class="text-sm text-slate-muted leading-relaxed">
+                    Rodeado de heliconias y cantos de aves de la Sierra Nevada, con deck privado, hamaca artesanal y tina en piedra natural.
+                  </p>
+                  <ul class="flex flex-col gap-2 pt-1 text-sm text-deep-navy">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">satellite_alt</span><span data-i18n="feat_wifi">Wi-Fi Starlink de alta velocidad</span></li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">restaurant</span><span data-i18n="feat_breakfast">Desayuno tropical incluido</span></li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">pool</span><span data-i18n="feat_pool">Acceso directo a piscina infinita</span></li>
                   </ul>
                 </div>
               </div>
-              <div class="p-6 pt-4 border-t border-sand-border flex items-center justify-between gap-4">
-                <div>
-                  <span class="block text-xs text-slate-muted">Desde</span>
-                  <span class="font-mono text-sm font-semibold text-deep-navy">$1.450.000 COP / noche</span>
+              <footer class="p-6 pt-4 border-t border-sand-border flex items-center justify-between gap-4">
+                <div class="flex flex-col">
+                  <span data-i18n="price_from" class="text-xs font-semibold text-slate-muted">Desde</span>
+                  <span class="font-mono text-sm font-semibold text-deep-navy">$1.450.000 COP</span>
                 </div>
-                <a href="https://wa.me/573124385497?text=Hola%20Casa%20Tayrona%2C%20quiero%20reservar%20el%20Bungalow%20Selva%20Privada" target="_blank" rel="noopener noreferrer" class="rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white text-sm font-semibold px-4 py-2 transition-colors">Reservar</a>
-              </div>
+                <button type="button" data-suite="Bungalow Selva Privada" data-price="$1.450.000 COP" class="suite-book-btn inline-flex items-center justify-center rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white px-5 py-2.5 text-sm font-semibold transition-colors">
+                  <span data-i18n="btn_book">Reservar</span>
+                </button>
+              </footer>
             </article>
 
             <!-- Suite 3 -->
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div class="relative aspect-[4/3] overflow-hidden bg-sand-muted">
-                  <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=85" alt="Villa Familiar" class="w-full h-full object-cover">
-                  <span class="text-xs font-bold bg-caribbean-tint text-caribbean-turquoise-deep px-3 py-1 rounded-full absolute top-4 left-4 shadow-sm">Piscina Privada</span>
+                  <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=900&q=80" alt="Villa Familiar con piscina privada frente al mar" class="w-full h-full object-cover">
+                  <span data-i18n="s3_badge" class="text-xs font-semibold bg-caribbean-tint text-caribbean-turquoise-deep px-3 py-1 rounded-full absolute top-4 left-4 shadow-sm">Piscina Privada</span>
                 </div>
-                <div class="p-6 flex flex-col gap-3">
-                  <h3 class="font-headline text-2xl font-semibold text-deep-navy">Villa Familiar</h3>
-                  <p class="text-xs font-semibold text-slate-muted">Capacidad: Hasta 6 huéspedes · 140 m² · 2 alcobas</p>
-                  <p class="text-sm text-slate-muted leading-relaxed">Residencia frente al océano con piscina privada de borde infinito, sala al aire libre y servicio personalizado de anfitrión.</p>
-                  <ul class="flex flex-col gap-2 pt-2 text-xs font-medium text-deep-navy">
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">satellite_alt</span>Wi-Fi Starlink de alta velocidad</li>
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">restaurant</span>Desayuno tropical incluido</li>
-                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-emerald-deep">pool</span>Piscina privada y piscina infinita</li>
+                <div class="p-6 flex flex-col gap-4">
+                  <header>
+                    <h3 data-i18n="s3_title" class="font-headline text-2xl font-semibold text-deep-navy">Villa Familiar</h3>
+                    <p data-i18n="s3_meta" class="text-xs font-medium text-slate-muted mt-1">Capacidad: Hasta 6 huéspedes · 140 m² · 2 alcobas</p>
+                  </header>
+                  <p data-i18n="s3_desc" class="text-sm text-slate-muted leading-relaxed">
+                    Residencia frente al océano con piscina privada de borde infinito, sala al aire libre y servicio personalizado de anfitrión.
+                  </p>
+                  <ul class="flex flex-col gap-2 pt-1 text-sm text-deep-navy">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">satellite_alt</span><span data-i18n="feat_wifi">Wi-Fi Starlink de alta velocidad</span></li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">restaurant</span><span data-i18n="feat_breakfast">Desayuno tropical incluido</span></li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-lg text-emerald-deep">pool</span><span data-i18n="feat_private_pool">Piscina privada y piscina infinita</span></li>
                   </ul>
                 </div>
               </div>
-              <div class="p-6 pt-4 border-t border-sand-border flex items-center justify-between gap-4">
-                <div>
-                  <span class="block text-xs text-slate-muted">Desde</span>
-                  <span class="font-mono text-sm font-semibold text-deep-navy">$2.890.000 COP / noche</span>
+              <footer class="p-6 pt-4 border-t border-sand-border flex items-center justify-between gap-4">
+                <div class="flex flex-col">
+                  <span data-i18n="price_from" class="text-xs font-semibold text-slate-muted">Desde</span>
+                  <span class="font-mono text-sm font-semibold text-deep-navy">$2.890.000 COP</span>
                 </div>
-                <a href="https://wa.me/573124385497?text=Hola%20Casa%20Tayrona%2C%20quiero%20reservar%20la%20Villa%20Familiar" target="_blank" rel="noopener noreferrer" class="rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white text-sm font-semibold px-4 py-2 transition-colors">Reservar</a>
-              </div>
+                <button type="button" data-suite="Villa Familiar" data-price="$2.890.000 COP" class="suite-book-btn inline-flex items-center justify-center rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white px-5 py-2.5 text-sm font-semibold transition-colors">
+                  <span data-i18n="btn_book">Reservar</span>
+                </button>
+              </footer>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Experiencias Locales -->
-      <section id="experiencias" class="py-16 bg-sand-muted/60 border-y border-sand-border">
-        <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <!-- 4. Experiencias Locales -->
+      <section id="experiencias" class="py-14 md:py-16 bg-sand-muted/60 border-y border-sand-border">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
           <div class="max-w-2xl flex flex-col gap-2 mb-10">
-            <span class="text-xs font-bold text-emerald-deep uppercase tracking-wider">Curaduría del Caribe</span>
-            <h2 class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy">Experiencias Locales</h2>
-            <p class="text-sm md:text-base text-slate-muted leading-relaxed">Vivencias privadas guiadas por anfitriones locales para descubrir el Parque Tayrona y la Sierra Nevada sin multitudes.</p>
+            <span data-i18n="exp_tag" class="font-label text-xs font-semibold text-emerald-deep uppercase tracking-wider">Curaduría del Caribe</span>
+            <h2 data-i18n="exp_title" class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy">Experiencias Locales</h2>
+            <p data-i18n="exp_sub" class="text-slate-muted text-base leading-relaxed">
+              Vivencias privadas guiadas por anfitriones locales para descubrir la magia del Parque Tayrona y la Sierra Nevada sin multitudes.
+            </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col">
               <div class="aspect-[4/3] overflow-hidden bg-sand-muted">
-                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85" alt="Playa Cristal" class="w-full h-full object-cover">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Playa de aguas turquesa en el Parque Tayrona" class="w-full h-full object-cover">
               </div>
               <div class="p-6 flex flex-col gap-2 flex-1">
-                <span class="text-xs font-bold text-caribbean-turquoise-deep uppercase tracking-wider">Navegación Privada</span>
-                <h3 class="font-headline text-2xl font-semibold text-deep-navy">Tour privado a Playa Cristal</h3>
-                <p class="text-sm text-slate-muted leading-relaxed">Zarpa al amanecer en lancha privada hacia las bahías más tranquilas del Tayrona. Incluye equipo de snorkel y almuerzo frente al mar.</p>
+                <span data-i18n="e1_tag" class="text-xs font-semibold text-caribbean-turquoise-deep uppercase tracking-wider">Navegación Privada</span>
+                <h3 data-i18n="e1_title" class="font-headline text-xl font-semibold text-deep-navy">Tour privado a Playa Cristal</h3>
+                <p data-i18n="e1_desc" class="text-sm text-slate-muted leading-relaxed">
+                  Zarpa al amanecer en lancha privada hacia las bahías más tranquilas del Tayrona. Incluye equipo de snorkel y almuerzo fresco frente al mar.
+                </p>
               </div>
             </article>
 
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col">
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col">
               <div class="aspect-[4/3] overflow-hidden bg-sand-muted">
-                <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=85" alt="Avistamiento de aves" class="w-full h-full object-cover">
+                <img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=900&q=80" alt="Avistamiento de aves en la Sierra Nevada de Santa Marta" class="w-full h-full object-cover">
               </div>
               <div class="p-6 flex flex-col gap-2 flex-1">
-                <span class="text-xs font-bold text-emerald-deep uppercase tracking-wider">Biodiversidad</span>
-                <h3 class="font-headline text-2xl font-semibold text-deep-navy">Avistamiento de aves</h3>
-                <p class="text-sm text-slate-muted leading-relaxed">Caminata interpretativa al alba junto a un guía ornitólogo por los senderos de la Sierra Nevada para observar tucanes y colibríes.</p>
+                <span data-i18n="e2_tag" class="text-xs font-semibold text-emerald-deep uppercase tracking-wider">Biodiversidad</span>
+                <h3 data-i18n="e2_title" class="font-headline text-xl font-semibold text-deep-navy">Avistamiento de aves</h3>
+                <p data-i18n="e2_desc" class="text-sm text-slate-muted leading-relaxed">
+                  Caminata interpretativa al alba junto a un guía ornitólogo por los senderos de la Sierra Nevada para observar tucanes, colibríes y especies endémicas.
+                </p>
               </div>
             </article>
 
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col">
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm overflow-hidden flex flex-col">
               <div class="aspect-[4/3] overflow-hidden bg-sand-muted">
-                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=85" alt="Cena frente al mar" class="w-full h-full object-cover">
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80" alt="Cena romántica frente al mar Caribe" class="w-full h-full object-cover">
               </div>
               <div class="p-6 flex flex-col gap-2 flex-1">
-                <span class="text-xs font-bold text-caribbean-turquoise-deep uppercase tracking-wider">Gastronomía de Autor</span>
-                <h3 class="font-headline text-2xl font-semibold text-deep-navy">Cena romántica frente al mar</h3>
-                <p class="text-sm text-slate-muted leading-relaxed">Menú degustación de cuatro tiempos con pesca artesanal del día e ingredientes locales, servido bajo un dosel de lino a la luz de las velas.</p>
+                <span data-i18n="e3_tag" class="text-xs font-semibold text-caribbean-turquoise-deep uppercase tracking-wider">Gastronomía de Autor</span>
+                <h3 data-i18n="e3_title" class="font-headline text-xl font-semibold text-deep-navy">Cena romántica frente al mar</h3>
+                <p data-i18n="e3_desc" class="text-sm text-slate-muted leading-relaxed">
+                  Menú degustación de cuatro tiempos con pesca artesanal del día e ingredientes locales, servido bajo un dosel de lino a la luz de las velas.
+                </p>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Galería -->
-      <section id="galeria" class="py-16">
-        <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <!-- Galería Editorial -->
+      <section id="galeria" class="py-14 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div class="flex flex-col gap-2">
-              <span class="text-xs font-bold text-emerald-deep uppercase tracking-wider">Atmósfera</span>
-              <h2 class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy">Galería del Santuario</h2>
+            <div class="max-w-xl flex flex-col gap-2">
+              <span data-i18n="gal_tag" class="font-label text-xs font-semibold text-emerald-deep uppercase tracking-wider">Atmósfera</span>
+              <h2 data-i18n="gal_title" class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy">Galería del Santuario</h2>
             </div>
-            <p class="text-sm text-slate-muted max-w-md leading-relaxed">Luz natural, piedra coralina y vegetación tropical en cada rincón de Casa Tayrona Boutique.</p>
+            <p data-i18n="gal_sub" class="text-slate-muted text-base max-w-md">
+              Luz natural, piedra coralina y vegetación tropical en cada rincón de Casa Tayrona Boutique.
+            </p>
           </div>
+
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
             <div class="md:col-span-7 rounded-2xl overflow-hidden bg-pure-white border border-sand-border shadow-sm aspect-[16/10]">
-              <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85" alt="Piscina infinita" class="w-full h-full object-cover">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" alt="Vista panorámica de la piscina infinita" class="w-full h-full object-cover">
             </div>
             <div class="md:col-span-5 grid grid-cols-2 gap-4">
-              <div class="rounded-2xl overflow-hidden border border-sand-border aspect-square"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=85" alt="Suite" class="w-full h-full object-cover"></div>
-              <div class="rounded-2xl overflow-hidden border border-sand-border aspect-square"><img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=600&q=85" alt="Bungalow" class="w-full h-full object-cover"></div>
-              <div class="rounded-2xl overflow-hidden border border-sand-border aspect-square"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=85" alt="Playa" class="w-full h-full object-cover"></div>
-              <div class="rounded-2xl overflow-hidden border border-sand-border aspect-square"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=85" alt="Cena" class="w-full h-full object-cover"></div>
+              <div class="rounded-2xl overflow-hidden bg-pure-white border border-sand-border shadow-sm aspect-square">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=80" alt="Interior luminoso de Suite Vista al Mar" class="w-full h-full object-cover">
+              </div>
+              <div class="rounded-2xl overflow-hidden bg-pure-white border border-sand-border shadow-sm aspect-square">
+                <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=700&q=80" alt="Terraza rodeada de naturaleza" class="w-full h-full object-cover">
+              </div>
+              <div class="rounded-2xl overflow-hidden bg-pure-white border border-sand-border shadow-sm aspect-square">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" alt="Aguas turquesa de Playa Cristal" class="w-full h-full object-cover">
+              </div>
+              <div class="rounded-2xl overflow-hidden bg-pure-white border border-sand-border shadow-sm aspect-square">
+                <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=700&q=80" alt="Piscina privada frente al mar" class="w-full h-full object-cover">
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Reseñas -->
-      <section id="resenas" class="py-16 bg-sand-muted/60 border-t border-sand-border">
-        <div class="max-w-7xl mx-auto px-6 md:px-8">
-          <div class="flex flex-col gap-2 mb-10">
-            <span class="text-xs font-bold text-emerald-deep uppercase tracking-wider">Testimonios Verificados</span>
-            <h2 class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy">Reseñas de Huéspedes</h2>
+      <!-- 5. Reseñas de Huéspedes -->
+      <section id="resenas" class="py-14 md:py-16 bg-sand-muted/60 border-t border-sand-border">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="max-w-2xl flex flex-col gap-2 mb-10">
+            <span data-i18n="rev_tag" class="font-label text-xs font-semibold text-emerald-deep uppercase tracking-wider">Testimonios Verificados</span>
+            <h2 data-i18n="rev_title" class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy">Reseñas de Huéspedes</h2>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm p-6 flex flex-col justify-between gap-4">
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm p-6 flex flex-col justify-between gap-4">
               <div class="flex flex-col gap-3">
-                <div class="text-star-gold text-sm tracking-widest">★★★★★</div>
-                <p class="text-sm text-deep-navy leading-relaxed">“Despertar escuchando el mar y ver la Sierra Nevada despejada desde la terraza fue inolvidable. El Wi-Fi Starlink nos permitió trabajar un par de mañanas sin ningún corte.”</p>
+                <div class="flex items-center gap-0.5 text-star-gold" aria-label="5 de 5 estrellas">
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p data-i18n="r1_text" class="text-sm text-deep-navy leading-relaxed">
+                  “Despertar escuchando el mar y ver la Sierra Nevada despejada desde la terraza fue inolvidable. El Wi-Fi Starlink nos permitió trabajar sin ningún corte.”
+                </p>
               </div>
-              <div class="pt-4 border-t border-sand-border flex items-center justify-between">
-                <div><div class="text-sm font-bold text-deep-navy">Valentina & Mateo Gómez</div><div class="text-xs text-slate-muted">Bogotá · Suite Vista al Mar</div></div>
+              <footer class="pt-4 border-t border-sand-border flex items-center justify-between">
+                <div>
+                  <span class="block text-sm font-semibold text-deep-navy">Valentina &amp; Mateo Gómez</span>
+                  <span class="block text-xs text-slate-muted">Bogotá · Suite Vista al Mar</span>
+                </div>
                 <span class="material-symbols-outlined text-lg text-emerald-deep">verified</span>
-              </div>
+              </footer>
             </article>
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm p-6 flex flex-col justify-between gap-4">
+
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm p-6 flex flex-col justify-between gap-4">
               <div class="flex flex-col gap-3">
-                <div class="text-star-gold text-sm tracking-widest">★★★★★</div>
-                <p class="text-sm text-deep-navy leading-relaxed">“La salida privada en lancha a Playa Cristal y el avistamiento de tucanes al amanecer superaron todas nuestras expectativas. Servicio cálido y silencioso.”</p>
+                <div class="flex items-center gap-0.5 text-star-gold" aria-label="5 de 5 estrellas">
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p data-i18n="r2_text" class="text-sm text-deep-navy leading-relaxed">
+                  “La salida privada en lancha a Playa Cristal y el avistamiento de aves al amanecer superaron todas nuestras expectativas. Servicio cálido y silencioso.”
+                </p>
               </div>
-              <div class="pt-4 border-t border-sand-border flex items-center justify-between">
-                <div><div class="text-sm font-bold text-deep-navy">Claire Laurent</div><div class="text-xs text-slate-muted">París · Bungalow Selva Privada</div></div>
+              <footer class="pt-4 border-t border-sand-border flex items-center justify-between">
+                <div>
+                  <span class="block text-sm font-semibold text-deep-navy">Claire Laurent</span>
+                  <span class="block text-xs text-slate-muted">París · Bungalow Selva Privada</span>
+                </div>
                 <span class="material-symbols-outlined text-lg text-emerald-deep">verified</span>
-              </div>
+              </footer>
             </article>
-            <article class="bg-pure-white rounded-2xl border border-sand-border shadow-sm p-6 flex flex-col justify-between gap-4">
+
+            <article class="h-full bg-pure-white rounded-2xl border border-sand-border shadow-sm p-6 flex flex-col justify-between gap-4">
               <div class="flex flex-col gap-3">
-                <div class="text-star-gold text-sm tracking-widest">★★★★★</div>
-                <p class="text-sm text-deep-navy leading-relaxed">“Viajamos en familia a la Villa Familiar y fue el mejor descanso del año. Reservar directo por WhatsApp nos dio acceso a la cena frente al mar incluida.”</p>
+                <div class="flex items-center gap-0.5 text-star-gold" aria-label="5 de 5 estrellas">
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p data-i18n="r3_text" class="text-sm text-deep-navy leading-relaxed">
+                  “Viajamos en familia a la Villa Familiar y fue el mejor descanso del año. Reservar directo por WhatsApp nos dio acceso a la cena frente al mar incluida.”
+                </p>
               </div>
-              <div class="pt-4 border-t border-sand-border flex items-center justify-between">
-                <div><div class="text-sm font-bold text-deep-navy">Andrés & Sofía Restrepo</div><div class="text-xs text-slate-muted">Medellín · Villa Familiar</div></div>
+              <footer class="pt-4 border-t border-sand-border flex items-center justify-between">
+                <div>
+                  <span class="block text-sm font-semibold text-deep-navy">Andrés &amp; Sofía Restrepo</span>
+                  <span class="block text-xs text-slate-muted">Medellín · Villa Familiar</span>
+                </div>
                 <span class="material-symbols-outlined text-lg text-emerald-deep">verified</span>
-              </div>
+              </footer>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Contacto WhatsApp -->
-      <section id="contacto" class="py-16 md:py-24">
-        <div class="max-w-5xl mx-auto px-6 md:px-8">
-          <div class="bg-pure-white rounded-3xl border border-sand-border shadow-lg p-8 md:p-12 text-center flex flex-col items-center gap-6">
-            <span class="text-xs font-bold bg-emerald-tint text-emerald-deep px-4 py-1.5 rounded-full uppercase tracking-wider">Reserva Directa Sin Comisiones</span>
-            <h2 class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy max-w-2xl">Planifica tu estancia directamente con nuestros anfitriones</h2>
-            <p class="text-base md:text-lg text-slate-muted max-w-2xl leading-relaxed">Al reservar sin intermediarios garantizamos la mejor tarifa en COP, traslados privados desde el Aeropuerto Simón Bolívar y atención inmediata por WhatsApp.</p>
+      <!-- Sección Final: Contacto Rápido por WhatsApp -->
+      <section id="contacto" class="py-16 md:py-20">
+        <div class="max-w-5xl mx-auto px-4 md:px-8">
+          <div class="bg-pure-white rounded-3xl border border-sand-border shadow-md p-8 md:p-12 text-center flex flex-col items-center gap-5">
+            <span data-i18n="cta_badge" class="text-xs font-semibold bg-emerald-tint text-emerald-deep px-4 py-1.5 rounded-full uppercase tracking-wider">
+              Reserva Directa Sin Comisiones
+            </span>
+            <h2 data-i18n="cta_title" class="font-headline text-3xl md:text-4xl font-semibold text-deep-navy max-w-2xl">
+              Planifica tu estancia directamente con nuestros anfitriones
+            </h2>
+            <p data-i18n="cta_sub" class="text-base md:text-lg text-slate-muted max-w-2xl">
+              Al reservar sin intermediarios garantizamos la mejor tarifa en COP, traslados privados desde el Aeropuerto Simón Bolívar y atención inmediata por WhatsApp.
+            </p>
             <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <a href="https://wa.me/573124385497?text=Hola%20Casa%20Tayrona%20Boutique%2C%20quisiera%20consultar%20disponibilidad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white text-sm font-semibold px-8 py-4 transition-colors">
-                <span class="material-symbols-outlined text-lg">chat</span>
-                <span>Reservar por WhatsApp</span>
+              <a id="cta-whatsapp-link" href="https://wa.me/573124385497?text=Hola%20Casa%20Tayrona%20Boutique,%20quisiera%20consultar%20disponibilidad%20para%20una%20reserva%20directa." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-caribbean-turquoise-deep hover:bg-caribbean-turquoise text-pure-white px-7 py-3.5 text-sm font-semibold transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+                <span data-i18n="cta_btn_wa">Reservar por WhatsApp</span>
               </a>
-              <a href="#habitaciones" class="inline-flex items-center justify-center rounded-full bg-pure-white border border-deep-navy text-deep-navy hover:bg-sand-muted text-sm font-semibold px-8 py-4 transition-colors">Ver Tarifas y Suites</a>
+              <a href="#habitaciones" class="inline-flex items-center justify-center rounded-full bg-pure-white border border-deep-navy text-deep-navy hover:bg-sand-muted px-7 py-3.5 text-sm font-semibold transition-colors">
+                <span data-i18n="cta_btn_rooms">Ver Tarifas y Suites</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-deep-navy text-warm-sand py-8">
-      <div class="max-w-7xl mx-auto px-6 md:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
+    <!-- Footer Editorial -->
+    <footer class="bg-deep-navy text-warm-sand py-10">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-1">
           <span class="font-headline text-xl font-semibold text-pure-white">Casa Tayrona Boutique</span>
-          <p class="text-xs text-sand-border mt-1">Kilómetro 28, Vía Santa Marta – Parque Tayrona · Magdalena, Colombia</p>
+          <p data-i18n="footer_addr" class="text-sm text-sand-border">
+            Kilómetro 28, Vía Santa Marta – Parque Tayrona · Magdalena, Colombia
+          </p>
         </div>
-        <div class="flex flex-wrap items-center gap-6 text-xs text-sand-border">
-          <a href="#habitaciones" class="hover:text-pure-white transition-colors">Habitaciones</a>
-          <a href="#experiencias" class="hover:text-pure-white transition-colors">Experiencias</a>
-          <a href="#galeria" class="hover:text-pure-white transition-colors">Galería</a>
-          <span>© 2026 Modelo de demostración web</span>
+        <div class="flex flex-wrap items-center gap-6 text-sm text-sand-border">
+          <a href="#habitaciones" data-i18n="nav_rooms" class="hover:text-pure-white transition-colors">Habitaciones</a>
+          <a href="#experiencias" data-i18n="nav_exp" class="hover:text-pure-white transition-colors">Experiencias</a>
+          <a href="#galeria" data-i18n="nav_gallery" class="hover:text-pure-white transition-colors">Galería</a>
+          <a href="https://alvaro-perez-dev.github.io/" target="_blank" rel="noopener" class="text-warm-sand underline hover:text-pure-white transition-colors">Demo por Álvaro Pérez Dev</a>
         </div>
       </div>
     </footer>
-
   </div>
+
+  <script>
+    (function () {
+      const WA_NUMBER = '573124385497';
+      let currentLang = 'es';
+
+      const translations = {
+        es: {
+          nav_rooms: 'Habitaciones', nav_exp: 'Experiencias', nav_gallery: 'Galería', nav_reviews: 'Reseñas', nav_cta: 'Consultar',
+          hero_badge: 'Parque Tayrona · Santa Marta',
+          hero_title: 'Despierta donde la Sierra Nevada se encuentra con el mar',
+          hero_sub: 'Un santuario eco-boutique frente al mar Caribe. Nueve refugios privados diseñados con maderas nobles, silencio tropical y hospitalidad directa sin comisiones.',
+          form_checkin: 'Check-in', form_checkout: 'Check-out', form_guests: 'Huéspedes',
+          opt_2: '2 huéspedes', opt_3: '3 huéspedes', opt_4: '4 huéspedes', opt_6: '6 huéspedes (Villa)',
+          form_btn: 'Consultar por WhatsApp',
+          suites_tag: 'Alojamiento Eco-Boutique', suites_title: 'Nuestras Suites',
+          suites_sub: 'Cada espacio ha sido concebido para integrarse con la brisa marina y la vegetación nativa del Tayrona, ofreciendo descanso absoluto y conectividad de alta velocidad.',
+          suites_perk: 'Desayuno artesanal y Wi-Fi Starlink incluidos',
+          s1_badge: 'Frente al Mar', s1_title: 'Suite Vista al Mar', s1_meta: 'Capacidad: 2 huéspedes · 58 m² · Terraza panorámica',
+          s1_desc: 'Despierta frente al horizonte turquesa con ventanales de piso a techo, lencería orgánica y brisa constante del Caribe.',
+          s2_badge: 'Inmersión Natural', s2_title: 'Bungalow Selva Privada', s2_meta: 'Capacidad: 2 huéspedes · 64 m² · Ducha exterior',
+          s2_desc: 'Rodeado de heliconias y cantos de aves de la Sierra Nevada, con deck privado, hamaca artesanal y tina en piedra natural.',
+          s3_badge: 'Piscina Privada', s3_title: 'Villa Familiar', s3_meta: 'Capacidad: Hasta 6 huéspedes · 140 m² · 2 alcobas',
+          s3_desc: 'Residencia frente al océano con piscina privada de borde infinito, sala al aire libre y servicio personalizado de anfitrión.',
+          feat_wifi: 'Wi-Fi Starlink de alta velocidad', feat_breakfast: 'Desayuno tropical incluido',
+          feat_pool: 'Acceso directo a piscina infinita', feat_private_pool: 'Piscina privada y piscina infinita',
+          price_from: 'Desde', btn_book: 'Reservar',
+          exp_tag: 'Curaduría del Caribe', exp_title: 'Experiencias Locales',
+          exp_sub: 'Vivencias privadas guiadas por anfitriones locales para descubrir la magia del Parque Tayrona y la Sierra Nevada sin multitudes.',
+          e1_tag: 'Navegación Privada', e1_title: 'Tour privado a Playa Cristal',
+          e1_desc: 'Zarpa al amanecer en lancha privada hacia las bahías más tranquilas del Tayrona. Incluye equipo de snorkel y almuerzo fresco frente al mar.',
+          e2_tag: 'Biodiversidad', e2_title: 'Avistamiento de aves',
+          e2_desc: 'Caminata interpretativa al alba junto a un guía ornitólogo por los senderos de la Sierra Nevada para observar tucanes, colibríes y especies endémicas.',
+          e3_tag: 'Gastronomía de Autor', e3_title: 'Cena romántica frente al mar',
+          e3_desc: 'Menú degustación de cuatro tiempos con pesca artesanal del día e ingredientes locales, servido bajo un dosel de lino a la luz de las velas.',
+          gal_tag: 'Atmósfera', gal_title: 'Galería del Santuario',
+          gal_sub: 'Luz natural, piedra coralina y vegetación tropical en cada rincón de Casa Tayrona Boutique.',
+          rev_tag: 'Testimonios Verificados', rev_title: 'Reseñas de Huéspedes',
+          r1_text: '“Despertar escuchando el mar y ver la Sierra Nevada despejada desde la terraza fue inolvidable. El Wi-Fi Starlink nos permitió trabajar sin ningún corte.”',
+          r2_text: '“La salida privada en lancha a Playa Cristal y el avistamiento de aves al amanecer superaron todas nuestras expectativas. Servicio cálido y silencioso.”',
+          r3_text: '“Viajamos en familia a la Villa Familiar y fue el mejor descanso del año. Reservar directo por WhatsApp nos dio acceso a la cena frente al mar incluida.”',
+          cta_badge: 'Reserva Directa Sin Comisiones',
+          cta_title: 'Planifica tu estancia directamente con nuestros anfitriones',
+          cta_sub: 'Al reservar sin intermediarios garantizamos la mejor tarifa en COP, traslados privados desde el Aeropuerto Simón Bolívar y atención inmediata por WhatsApp.',
+          cta_btn_wa: 'Reservar por WhatsApp', cta_btn_rooms: 'Ver Tarifas y Suites',
+          footer_addr: 'Kilómetro 28, Vía Santa Marta – Parque Tayrona · Magdalena, Colombia',
+          wa_general: 'Hola Casa Tayrona Boutique, quisiera consultar disponibilidad para una reserva directa.',
+          wa_form: (ci, co, g) => `Hola Casa Tayrona Boutique, quiero consultar disponibilidad:
+• Llegada: ${ci}
+• Salida: ${co}
+• Huéspedes: ${g}`,
+          wa_suite: (name, price, ci, co) => `Hola Casa Tayrona Boutique, quiero reservar ${name} (${price}/noche).
+• Llegada: ${ci}
+• Salida: ${co}`
+        },
+        en: {
+          nav_rooms: 'Suites', nav_exp: 'Experiences', nav_gallery: 'Gallery', nav_reviews: 'Reviews', nav_cta: 'Inquire',
+          hero_badge: 'Tayrona Park · Santa Marta',
+          hero_title: 'Wake up where the Sierra Nevada meets the Caribbean Sea',
+          hero_sub: 'An eco-boutique sanctuary facing the ocean. Nine private hideaways crafted with fine woods, tropical serenity, and direct hospitality without commissions.',
+          form_checkin: 'Check-in', form_checkout: 'Check-out', form_guests: 'Guests',
+          opt_2: '2 guests', opt_3: '3 guests', opt_4: '4 guests', opt_6: '6 guests (Villa)',
+          form_btn: 'Check on WhatsApp',
+          suites_tag: 'Eco-Boutique Stay', suites_title: 'Our Suites',
+          suites_sub: 'Every space is designed to blend with the sea breeze and native jungle of Tayrona, offering total rest and high-speed connectivity.',
+          suites_perk: 'Artisanal breakfast & Starlink Wi-Fi included',
+          s1_badge: 'Oceanfront', s1_title: 'Ocean View Suite', s1_meta: 'Capacity: 2 guests · 58 m² · Panoramic terrace',
+          s1_desc: 'Wake up to the turquoise horizon with floor-to-ceiling windows, organic linens, and the constant Caribbean breeze.',
+          s2_badge: 'Jungle Immersion', s2_title: 'Private Jungle Bungalow', s2_meta: 'Capacity: 2 guests · 64 m² · Outdoor shower',
+          s2_desc: 'Surrounded by heliconias and birdsong from the Sierra Nevada, featuring a private deck, woven hammock, and stone soaking tub.',
+          s3_badge: 'Private Pool', s3_title: 'Family Villa', s3_meta: 'Capacity: Up to 6 guests · 140 m² · 2 bedrooms',
+          s3_desc: 'Oceanfront residence with a private infinity pool, open-air lounge, and personalized host service.',
+          feat_wifi: 'High-speed Starlink Wi-Fi', feat_breakfast: 'Tropical breakfast included',
+          feat_pool: 'Direct access to infinity pool', feat_private_pool: 'Private pool & infinity pool',
+          price_from: 'From', btn_book: 'Book Now',
+          exp_tag: 'Caribbean Curations', exp_title: 'Local Experiences',
+          exp_sub: 'Private experiences guided by local hosts to discover Tayrona Park and the Sierra Nevada without crowds.',
+          e1_tag: 'Private Charter', e1_title: 'Private tour to Playa Cristal',
+          e1_desc: 'Set sail at sunrise on a private boat to the calmest bays in Tayrona. Includes snorkel gear and fresh beachfront lunch.',
+          e2_tag: 'Biodiversity', e2_title: 'Birdwatching at dawn',
+          e2_desc: 'Guided interpretive walk with an ornithologist through Sierra Nevada trails to spot toucans, hummingbirds, and endemic species.',
+          e3_tag: 'Signature Dining', e3_title: 'Romantic beachfront dinner',
+          e3_desc: 'Four-course tasting menu featuring local catch and organic ingredients, served under a linen canopy by candlelight.',
+          gal_tag: 'Atmosphere', gal_title: 'Sanctuary Gallery',
+          gal_sub: 'Natural light, coral stone, and tropical greenery in every corner of Casa Tayrona Boutique.',
+          rev_tag: 'Verified Testimonials', rev_title: 'Guest Reviews',
+          r1_text: '“Waking up to the sound of the waves and a clear view of the Sierra Nevada was unforgettable. Starlink Wi-Fi let us work smoothly.”',
+          r2_text: '“The private boat trip to Playa Cristal and dawn birdwatching exceeded all expectations. Warm, quiet, and attentive service.”',
+          r3_text: '“Our family stayed at the Family Villa and it was the best rest of the year. Booking directly on WhatsApp included a beachfront dinner.”',
+          cta_badge: 'Direct Booking · No Commissions',
+          cta_title: 'Plan your stay directly with our local hosts',
+          cta_sub: 'By booking direct we guarantee the best rate in COP, private transfers from Santa Marta Airport, and instant WhatsApp support.',
+          cta_btn_wa: 'Book via WhatsApp', cta_btn_rooms: 'View Suites & Rates',
+          footer_addr: 'Km 28, Santa Marta – Tayrona Park Road · Magdalena, Colombia',
+          wa_general: 'Hi Casa Tayrona Boutique, I would like to check availability for a direct booking.',
+          wa_form: (ci, co, g) => `Hi Casa Tayrona Boutique, I would like to check availability:
+• Check-in: ${ci}
+• Check-out: ${co}
+• Guests: ${g}`,
+          wa_suite: (name, price, ci, co) => `Hi Casa Tayrona Boutique, I would like to book the ${name} (${price}/night).
+• Check-in: ${ci}
+• Check-out: ${co}`
+        },
+        pt: {
+          nav_rooms: 'Suítes', nav_exp: 'Experiências', nav_gallery: 'Galeria', nav_reviews: 'Avaliações', nav_cta: 'Consultar',
+          hero_badge: 'Parque Tayrona · Santa Marta',
+          hero_title: 'Acorde onde a Sierra Nevada encontra o mar do Caribe',
+          hero_sub: 'Um santuário eco-boutique de frente para o mar. Nove refúgios privados feitos com madeira nobre, silêncio tropical e atendimento direto sem comissões.',
+          form_checkin: 'Check-in', form_checkout: 'Check-out', form_guests: 'Hóspedes',
+          opt_2: '2 hóspedes', opt_3: '3 hóspedes', opt_4: '4 hóspedes', opt_6: '6 hóspedes (Villa)',
+          form_btn: 'Consultar no WhatsApp',
+          suites_tag: 'Hospedagem Eco-Boutique', suites_title: 'Nossas Suítes',
+          suites_sub: 'Cada espaço foi pensado para se integrar à brisa do mar e à vegetação nativa de Tayrona, oferecendo descanso absoluto e internet de alta velocidade.',
+          suites_perk: 'Café da manhã artesanal e Wi-Fi Starlink inclusos',
+          s1_badge: 'Frente ao Mar', s1_title: 'Suíte Vista Mar', s1_meta: 'Capacidade: 2 hóspedes · 58 m² · Terraço panorâmico',
+          s1_desc: 'Acorde de frente para o horizonte azul-turquesa com janelas do chão ao teto, enxoval orgânico e brisa constante do Caribe.',
+          s2_badge: 'Imersão na Natureza', s2_title: 'Bangalô Selva Privada', s2_meta: 'Capacidade: 2 hóspedes · 64 m² · Chuveiro externo',
+          s2_desc: 'Cercado por helicônias e canto dos pássaros da Sierra Nevada, com deck privativo, rede artesanal e banheira de pedra natural.',
+          s3_badge: 'Piscina Privativa', s3_title: 'Villa Familiar', s3_meta: 'Capacidade: Até 6 hóspedes · 140 m² · 2 quartos',
+          s3_desc: 'Residência de frente para o mar com piscina privativa de borda infinita, sala ao ar livre e anfitrião dedicado.',
+          feat_wifi: 'Wi-Fi Starlink de alta velocidade', feat_breakfast: 'Café da manhã tropical incluso',
+          feat_pool: 'Acesso direto à piscina infinita', feat_private_pool: 'Piscina privativa e piscina infinita',
+          price_from: 'A partir de', btn_book: 'Reservar',
+          exp_tag: 'Curadoria do Caribe', exp_title: 'Experiências Locais',
+          exp_sub: 'Vivências privativas guiadas por anfitriões locais para descobrir o Parque Tayrona e a Sierra Nevada sem multidões.',
+          e1_tag: 'Passeio Privativo', e1_title: 'Tour privativo a Playa Cristal',
+          e1_desc: 'Saia ao nascer do sol de lancha privativa rumo às baías mais calmas de Tayrona. Inclui snorkel e almoço fresco de frente para o mar.',
+          e2_tag: 'Biodiversidade', e2_title: 'Observação de aves',
+          e2_desc: 'Caminhada ao amanhecer com guia ornitólogo pelas trilhas da Sierra Nevada para observar tucanos, beija-flores e espécies endêmicas.',
+          e3_tag: 'Gastronomia Autoral', e3_title: 'Jantar romântico na praia',
+          e3_desc: 'Menu degustação em quatro tempos com pesca artesanal do dia e ingredientes locais, servido à luz de velas na areia.',
+          gal_tag: 'Atmosfera', gal_title: 'Galeria do Santuário',
+          gal_sub: 'Luz natural, pedra coralina e vegetação tropical em cada canto da Casa Tayrona Boutique.',
+          rev_tag: 'Depoimentos Verificados', rev_title: 'Avaliações de Hóspedes',
+          r1_text: '“Acordar ouvindo o mar e vendo a Sierra Nevada do terraço foi inesquecível. O Wi-Fi Starlink permitiu trabalhar tranquilamente.”',
+          r2_text: '“O passeio de lancha privativo para Playa Cristal e a observação de aves superaram todas as expectativas. Atendimento impecável.”',
+          r3_text: '“Ficamos em família na Villa Familiar e foi o melhor descanso do ano. Reservar direto pelo WhatsApp incluiu o jantar na praia.”',
+          cta_badge: 'Reserva Direta Sem Comissões',
+          cta_title: 'Planeje sua estadia diretamente com nossos anfitriões',
+          cta_sub: 'Reservando sem intermediários garantimos a melhor tarifa em COP, transfer privativo do aeroporto e atendimento imediato pelo WhatsApp.',
+          cta_btn_wa: 'Reservar pelo WhatsApp', cta_btn_rooms: 'Ver Suítes e Tarifas',
+          footer_addr: 'Km 28, Estrada Santa Marta – Parque Tayrona · Magdalena, Colômbia',
+          wa_general: 'Olá Casa Tayrona Boutique, gostaria de consultar disponibilidade para uma reserva direta.',
+          wa_form: (ci, co, g) => `Olá Casa Tayrona Boutique, gostaria de consultar disponibilidade:
+• Check-in: ${ci}
+• Check-out: ${co}
+• Hóspedes: ${g}`,
+          wa_suite: (name, price, ci, co) => `Olá Casa Tayrona Boutique, quero reservar ${name} (${price}/noite).
+• Check-in: ${ci}
+• Check-out: ${co}`
+        }
+      };
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const dict = translations[lang];
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] && typeof dict[key] === 'string') {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        const ctaWa = document.getElementById('cta-whatsapp-link');
+        if (ctaWa) {
+          ctaWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(dict.wa_general)}`;
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+      });
+
+      // Formulario rápido -> Abre WhatsApp real
+      const form = document.getElementById('quick-inquiry-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const ci = document.getElementById('checkin-input').value;
+          const co = document.getElementById('checkout-input').value;
+          const guests = document.getElementById('guests-select').value;
+          const msg = translations[currentLang].wa_form(ci, co, guests);
+          window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      // Botones de cada suite -> Abre WhatsApp real con suite, precio y fechas
+      document.querySelectorAll('.suite-book-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const suite = btn.getAttribute('data-suite');
+          const price = btn.getAttribute('data-price');
+          const ci = document.getElementById('checkin-input').value;
+          const co = document.getElementById('checkout-input').value;
+          const msg = translations[currentLang].wa_suite(suite, price, ci, co);
+          window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
