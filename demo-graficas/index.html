@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soluciones Gráficas | Agencia de Publicidad — Catálogo Interactivo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Barra superior de marca (Azul - Violeta - Magenta - Lima) */
+    .brand-bar {
+      background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 40%, #d946ef 70%, #a3e635 100%);
+    }
+
+    /* Logo real de Instagram como marca de agua suave que se ilumina cada 8 segundos */
+    .logo-watermark {
+      position: absolute;
+      right: -28px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 230px;
+      height: 230px;
+      border-radius: 999px;
+      object-fit: contain;
+      pointer-events: none;
+      animation: logo-pulse 8s ease-in-out infinite;
+    }
+
+    @media (min-width: 768px) {
+      .logo-watermark {
+        right: 24px;
+        width: 300px;
+        height: 300px;
+      }
+    }
+
+    @keyframes logo-pulse {
+      0%, 70%, 100% {
+        opacity: 0.22;
+        filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.15));
+      }
+      84% {
+        opacity: 0.62;
+        filter: drop-shadow(0 0 28px rgba(199, 249, 118, 0.55))
+                drop-shadow(0 0 46px rgba(56, 189, 248, 0.45));
+      }
+    }
+
+    /* Botones de vidrio con destello en esquinas */
+    .glass-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.22) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(88, 28, 135, 0.34) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 180, 254, 0.42);
+      color: #ffffff;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(192, 132, 252, 0.25),
+        0 8px 24px rgba(15, 23, 42, 0.28),
+        0 0 16px rgba(168, 85, 247, 0.18);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .glass-btn::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 16px;
+      width: 44%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(216, 180, 254, 0.9), transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 6px #d946ef) drop-shadow(0 0 10px #a855f7);
+      pointer-events: none;
+    }
+
+    .glass-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: 16px;
+      width: 28%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(216, 180, 254, 0.85), rgba(255, 255, 255, 0.9), transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 5px #c084fc);
+      pointer-events: none;
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(240, 171, 252, 0.82);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 12px 28px rgba(15, 23, 42, 0.42),
+        0 0 22px rgba(192, 132, 252, 0.42);
+    }
+
+    .glass-btn-wa {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.30) 0%, rgba(6, 78, 59, 0.78) 55%, rgba(15, 23, 42, 0.82) 100%);
+      border-color: rgba(110, 231, 183, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 8px 24px rgba(6, 78, 59, 0.32),
+        0 0 16px rgba(16, 185, 129, 0.24);
+    }
+
+    .glass-btn-wa::before {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(110, 231, 183, 0.95), transparent);
+      filter: drop-shadow(0 0 6px #34d399) drop-shadow(0 0 10px #10b981);
+    }
+
+    .glass-btn-wa::after {
+      background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.85), rgba(255, 255, 255, 0.9), transparent);
+      filter: drop-shadow(0 0 5px #34d399);
+    }
+
+    /* Botones de filtro en vidrio */
+    .filter-btn {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(49, 46, 129, 0.90));
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      color: #f8fafc;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 4px 14px rgba(15, 23, 42, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(216, 180, 254, 0.85);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(145deg, #065f46, #0f172a);
+      border-color: rgba(163, 230, 53, 0.85);
+      color: #ecfccb;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Efecto Día / Noche para Avisos Luminosos 3D */
+    .led-on {
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.95), 0 0 22px rgba(6, 182, 212, 0.85), 0 0 40px rgba(217, 70, 239, 0.55);
+      color: #ecfeff;
+    }
+
+    /* Opciones seleccionables dentro del modal */
+    .opt-pill.selected {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: #34d399;
+      color: #ecfdf5;
+    }
+
+    /* Tarjetas con transición 3D suave */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Barra de identidad de marca -->
+  <div class="brand-bar h-1.5 w-full"></div>
+
+  <!-- Cinta superior discreta -->
+  <div class="bg-slate-950 text-slate-300 text-[11px] font-medium text-center py-1.5 px-4">
+    ✨ Demo interactiva · toca cualquier tarjeta para probar el configurador de cotización
+  </div>
+
+  <!-- Encabezado / Hero con el logo real de Soluciones Gráficas -->
+  <header class="bg-gradient-to-br from-[#0b193c] via-[#132a63] to-[#1e1b4b] text-white relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-500/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
+
+    <!-- LOGO REAL DE SOLUCIONES GRÁFICAS (se ilumina cada 8 segundos) -->
+    <img src="./logo-sg.png" alt="Logo Soluciones Gráficas" class="logo-watermark" aria-hidden="true" />
+
+    <div class="max-w-5xl mx-auto px-5 py-12 md:py-16 relative z-10">
+      <div class="inline-flex items-center gap-2 bg-[#c7f976] text-slate-950 rounded-full px-3.5 py-1 text-[11px] font-extrabold tracking-wide uppercase mb-4 shadow-md">
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        Santa Marta • Agencia de Publicidad
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight max-w-xl">
+        Soluciones <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-[#c7f976]">Gráficas</span>
+      </h1>
+      <p class="mt-3 text-slate-200 text-base md:text-lg max-w-xl leading-relaxed">
+        Convierte tus ideas en piezas físicas de alto impacto. Configura tu pedido en segundos y envíalo listo a nuestro WhatsApp.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3.5">
+        <a href="#catalogo" class="glass-btn font-bold text-sm px-6 py-3.5 rounded-full">
+          Ver Catálogo
+        </a>
+        <a href="https://wa.me/573124385497?text=Hola%20Soluciones%20Gr%C3%A1ficas,%20quiero%20cotizar%20un%20trabajo%20personalizado." target="_blank" rel="noopener" class="glass-btn glass-btn-wa font-bold text-sm px-6 py-3.5 rounded-full">
+          <span>💬 Cotizar por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filtros rápidos -->
+  <main id="catalogo" class="max-w-5xl mx-auto px-5 py-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Nuestros Servicios</h2>
+        <p class="text-sm text-slate-600">Filtra por categoría y personaliza tu cotización en un clic</p>
+      </div>
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="filters">
+        <button class="filter-btn active shrink-0 px-4 py-2 rounded-full text-sm font-bold" data-filter="todos">Todos</button>
+        <button class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold" data-filter="avisos">Avisos 3D</button>
+        <button class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold" data-filter="impresion">Impresión</button>
+        <button class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold" data-filter="estampados">Estampados</button>
+        <button class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-bold" data-filter="empaques">Empaques</button>
+      </div>
+    </div>
+
+    <!-- Grid de 6 servicios estrella interactivos -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cards-grid">
+
+      <!-- Card 1: Avisos Luminosos 3D (con interruptor Día/Noche) -->
+      <article class="service-card tilt-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl flex flex-col" data-category="avisos">
+        <div id="led-banner" class="h-44 bg-gradient-to-br from-slate-950 via-cyan-950 to-slate-900 p-5 flex flex-col justify-between text-white transition-all duration-500">
+          <div class="flex items-center justify-between gap-2">
+            <span class="bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold px-3 py-1 rounded-full">Avisos 3D</span>
+            <button type="button" id="led-toggle" class="text-[11px] font-bold bg-white/15 hover:bg-white/25 border border-white/25 px-2.5 py-1 rounded-full transition" aria-label="Encender o apagar luz LED">
+              💡 Encender LED
+            </button>
+          </div>
+          <div>
+            <p class="text-xs text-cyan-200/80 uppercase tracking-wider font-semibold">Fachadas y Locales</p>
+            <h3 id="led-title" class="text-xl font-extrabold leading-snug transition-all duration-500">Avisos Luminosos 3D</h3>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-sm text-slate-600 mb-4 flex-1">
+            Letras corpóreas en acrílico con iluminación LED de bajo consumo, ideales para destacar tu local de día y de noche.
+          </p>
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4 pt-3 border-t border-slate-100">
+            <span>⏱️ Entrega según medida</span>
+            <span class="text-slate-900 font-bold">Cotización a medida</span>
+          </div>
+          <button type="button" onclick="openQuoteModal('avisos')" class="glass-btn w-full bg-slate-950/90 font-bold text-sm py-3 rounded-xl">
+            Configurar y cotizar →
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2: Pendones y Vallas -->
+      <article class="service-card tilt-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl flex flex-col" data-category="avisos">
+        <div class="h-44 bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-950 p-5 flex flex-col justify-between text-white">
+          <span class="self-start bg-blue-400/20 border border-blue-300/40 text-blue-200 text-xs font-bold px-3 py-1 rounded-full">Avisos 3D</span>
+          <div>
+            <p class="text-xs text-blue-200/80 uppercase tracking-wider font-semibold">Gran Formato</p>
+            <h3 class="text-xl font-extrabold leading-snug">Pendones y Vallas</h3>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-sm text-slate-600 mb-4 flex-1">
+            Impresión en lona banner resistente al sol y a la lluvia en Santa Marta, con ojales o tubo listo para colgar.
+          </p>
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4 pt-3 border-t border-slate-100">
+            <span>⚡ Entrega rápida</span>
+            <span class="text-slate-900 font-bold">Según medida</span>
+          </div>
+          <button type="button" onclick="openQuoteModal('pendones')" class="glass-btn w-full bg-slate-950/90 font-bold text-sm py-3 rounded-xl">
+            Configurar y cotizar →
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3: Tarjetas de Presentación -->
+      <article class="service-card tilt-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl flex flex-col" data-category="impresion">
+        <div class="h-44 bg-gradient-to-br from-pink-600 via-rose-700 to-slate-950 p-5 flex flex-col justify-between text-white">
+          <span class="self-start bg-white/20 border border-white/30 text-white text-xs font-bold px-3 py-1 rounded-full">Impresión</span>
+          <div>
+            <p class="text-xs text-pink-100 uppercase tracking-wider font-semibold">Papelería Corporativa</p>
+            <h3 class="text-xl font-extrabold leading-snug">Tarjetas de Presentación</h3>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-sm text-slate-600 mb-4 flex-1">
+            Tarjetas en propalcote 300g con plastificado mate, brillo UV o reserva selectiva para que tu marca se vea seria.
+          </p>
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4 pt-3 border-t border-slate-100">
+            <span>📦 Paquete x 1.000 und</span>
+            <span class="text-slate-900 font-bold">Cotización rápida</span>
+          </div>
+          <button type="button" onclick="openQuoteModal('tarjetas')" class="glass-btn w-full bg-slate-950/90 font-bold text-sm py-3 rounded-xl">
+            Configurar y cotizar →
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 4: Volantes y Folletos -->
+      <article class="service-card tilt-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl flex flex-col" data-category="impresion">
+        <div class="h-44 bg-gradient-to-br from-amber-500 via-orange-600 to-slate-950 p-5 flex flex-col justify-between text-white">
+          <span class="self-start bg-white/20 border border-white/30 text-white text-xs font-bold px-3 py-1 rounded-full">Impresión</span>
+          <div>
+            <p class="text-xs text-amber-100 uppercase tracking-wider font-semibold">Promoción Local</p>
+            <h3 class="text-xl font-extrabold leading-snug">Volantes y Folletos</h3>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-sm text-slate-600 mb-4 flex-1">
+            Volantes full color por ambas caras en tamaño media carta o cuarto de carta para promociones y lanzamientos.
+          </p>
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4 pt-3 border-t border-slate-100">
+            <span>📦 Paquete x 1.000 und</span>
+            <span class="text-slate-900 font-bold">Cotización rápida</span>
+          </div>
+          <button type="button" onclick="openQuoteModal('volantes')" class="glass-btn w-full bg-slate-950/90 font-bold text-sm py-3 rounded-xl">
+            Configurar y cotizar →
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 5: Estampados y Dotaciones -->
+      <article class="service-card tilt-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl flex flex-col" data-category="estampados">
+        <div class="h-44 bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-950 p-5 flex flex-col justify-between text-white">
+          <span class="self-start bg-white/20 border border-white/30 text-white text-xs font-bold px-3 py-1 rounded-full">Estampados</span>
+          <div>
+            <p class="text-xs text-emerald-100 uppercase tracking-wider font-semibold">Personalización</p>
+            <h3 class="text-xl font-extrabold leading-snug">Estampados y Dotaciones</h3>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-sm text-slate-600 mb-4 flex-1">
+            Camisetas, gorras y uniformes estampados en vinilo textil o DTF de alta durabilidad para tu equipo de trabajo.
+          </p>
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4 pt-3 border-t border-slate-100">
+            <span>👕 Desde 1 unidad</span>
+            <span class="text-slate-900 font-bold">Descuento al por mayor</span>
+          </div>
+          <button type="button" onclick="openQuoteModal('estampados')" class="glass-btn w-full bg-slate-950/90 font-bold text-sm py-3 rounded-xl">
+            Configurar y cotizar →
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 6: Stickers y Empaques -->
+      <article class="service-card tilt-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl flex flex-col" data-category="empaques">
+        <div class="h-44 bg-gradient-to-br from-violet-700 via-purple-800 to-slate-950 p-5 flex flex-col justify-between text-white">
+          <span class="self-start bg-white/20 border border-white/30 text-white text-xs font-bold px-3 py-1 rounded-full">Empaques</span>
+          <div>
+            <p class="text-xs text-violet-100 uppercase tracking-wider font-semibold">Tu Marca en Cada Entrega</p>
+            <h3 class="text-xl font-extrabold leading-snug">Stickers y Empaques</h3>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-sm text-slate-600 mb-4 flex-1">
+            Etiquetas adhesivas troqueladas resistentes al agua y bolsas personalizadas para que tus entregas se vean profesionales.
+          </p>
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4 pt-3 border-t border-slate-100">
+            <span>✂️ Corte personalizado</span>
+            <span class="text-slate-900 font-bold">Cotización rápida</span>
+          </div>
+          <button type="button" onclick="openQuoteModal('empaques')" class="glass-btn w-full bg-slate-950/90 font-bold text-sm py-3 rounded-xl">
+            Configurar y cotizar →
+          </button>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Banner de Empresas / Cotización por Volumen -->
+    <section class="mt-12 bg-gradient-to-r from-[#0b193c] via-slate-900 to-[#3b0764] text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-violet-400/30 shadow-lg">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#c7f976]">Atención a Empresas</span>
+        <h3 class="text-xl md:text-2xl font-extrabold mt-1">¿Necesitas dotación o avisos para todo tu negocio?</h3>
+        <p class="text-slate-300 text-sm mt-2 max-w-xl">
+          Escríbenos con tu idea o medidas y te enviamos una cotización clara sin compromiso.
+        </p>
+      </div>
+      <a href="https://wa.me/573124385497?text=Hola%20Soluciones%20Gr%C3%A1ficas,%20necesito%20una%20cotizaci%C3%B3n%20empresarial%20por%20volumen." target="_blank" rel="noopener" class="glass-btn glass-btn-wa shrink-0 font-bold text-sm px-6 py-3.5 rounded-full">
+        Hablar por WhatsApp →
+      </a>
+    </section>
+  </main>
+
+  <!-- Pie de página (con espacio extra abajo para el botón flotante) -->
+  <footer class="border-t border-slate-200 bg-white mt-12 pb-24">
+    <div class="max-w-5xl mx-auto px-5 py-6 text-center text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">Soluciones Gráficas • Agencia de Publicidad — Santa Marta, Colombia</p>
+      <p class="mt-1">En la versión final este catálogo lleva su logo oficial en alta calidad, sus fotos reales y su número directo de WhatsApp.</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp estilo vidrio -->
+  <a
+    href="https://wa.me/573124385497?text=Hola%20Soluciones%20Gr%C3%A1ficas,%20vi%20su%20cat%C3%A1logo%20web%20y%20quiero%20cotizar."
+    target="_blank"
+    rel="noopener"
+    aria-label="Cotizar por WhatsApp"
+    class="glass-btn glass-btn-wa fixed bottom-5 right-5 z-40 font-bold text-xs sm:text-sm px-4 py-3 rounded-full"
+  >
+    <span class="text-base leading-none">💬</span>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- MODAL INTERACTIVO DE COTIZACIÓN -->
+  <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div class="bg-gradient-to-br from-[#0f172a] to-[#1e1b4b] border border-violet-300/35 rounded-3xl w-full max-w-md p-6 text-white shadow-2xl relative">
+      <button type="button" onclick="closeQuoteModal()" class="absolute top-4 right-4 text-slate-300 hover:text-white text-xl leading-none px-2 py-1" aria-label="Cerrar">✕</button>
+      <span class="inline-block bg-[#c7f976] text-slate-950 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">Configurador rápido</span>
+      <h3 id="modal-title" class="text-xl font-extrabold">Cotizar Servicio</h3>
+      <p class="text-xs text-slate-300 mt-1 mb-5">Elige las opciones y te abrimos el WhatsApp con tu pedido ya redactado.</p>
+
+      <div id="modal-options" class="space-y-4"></div>
+
+      <button type="button" id="modal-send-btn" class="glass-btn glass-btn-wa w-full font-extrabold text-sm py-3.5 rounded-full mt-6">
+        💬 Enviar cotización por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "573124385497";
+
+    // 1. Filtros por categoría
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.service-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'todos' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    // 2. Interruptor Día / Noche en Avisos Luminosos 3D
+    const ledToggle = document.getElementById('led-toggle');
+    const ledTitle = document.getElementById('led-title');
+    let ledActive = false;
+
+    ledToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      ledActive = !ledActive;
+      ledTitle.classList.toggle('led-on', ledActive);
+      ledToggle.textContent = ledActive ? '🌙 Apagar LED' : '💡 Encender LED';
+    });
+
+    // 3. Efecto 3D Tilt en tarjetas (solo escritorio)
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        if (window.innerWidth < 768) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -3.5;
+        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 3.5;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // 4. Datos del Configurador Interactivo
+    const serviceConfigs = {
+      avisos: {
+        title: "Avisos Luminosos 3D",
+        groups: [
+          { label: "Tamaño aproximado", options: ["Pequeño (1m)", "Mediano (2m)", "Grande (+3m)"] },
+          { label: "Tipo de luz LED", options: ["Blanca fría", "Cálida", "RGB / Color"] }
+        ]
+      },
+      pendones: {
+        title: "Pendones y Vallas",
+        groups: [
+          { label: "Acabado", options: ["Con ojales", "Tubo para colgar", "Estructura araña"] },
+          { label: "Cantidad", options: ["1 unidad", "2 a 5 und", "Más de 5 und"] }
+        ]
+      },
+      tarjetas: {
+        title: "Tarjetas de Presentación",
+        groups: [
+          { label: "Acabado", options: ["Plastificado mate", "Brillo UV", "Reserva selectiva"] },
+          { label: "Cantidad", options: ["500 und", "1.000 und", "2.000 und"] }
+        ]
+      },
+      volantes: {
+        title: "Volantes y Folletos",
+        groups: [
+          { label: "Tamaño", options: ["1/4 de carta", "Media carta", "Carta completa"] },
+          { label: "Impresión", options: ["1 cara", "2 caras"] }
+        ]
+      },
+      estampados: {
+        title: "Estampados y Dotaciones",
+        groups: [
+          { label: "Prenda", options: ["Camisetas", "Gorras", "Uniformes"] },
+          { label: "Cantidad", options: ["1 a 5 und", "6 a 20 und", "Más de 20 und"] }
+        ]
+      },
+      empaques: {
+        title: "Stickers y Empaques",
+        groups: [
+          { label: "Material", options: ["Vinilo brillante", "Vinilo mate", "Transparente"] },
+          { label: "Cantidad", options: ["100 und", "500 und", "1.000 und"] }
+        ]
+      }
+    };
+
+    const modal = document.getElementById('quote-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalOptions = document.getElementById('modal-options');
+    const modalSendBtn = document.getElementById('modal-send-btn');
+
+    let currentService = "";
+    let currentSelections = {};
+
+    function openQuoteModal(key) {
+      const config = serviceConfigs[key];
+      currentService = config.title;
+      currentSelections = {};
+      modalTitle.textContent = config.title;
+
+      modalOptions.innerHTML = config.groups.map((g, gi) => {
+        currentSelections[g.label] = g.options[0];
+        return `
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">${g.label}</p>
+            <div class="flex flex-wrap gap-2">
+              ${g.options.map((opt, oi) => `
+                <button type="button"
+                  onclick="selectOption(this, '${g.label}', '${opt}')"
+                  class="opt-pill ${oi === 0 ? 'selected' : ''} text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 transition">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectOption(el, groupLabel, value) {
+      currentSelections[groupLabel] = value;
+      const parent = el.parentElement;
+      parent.querySelectorAll('.opt-pill').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function closeQuoteModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeQuoteModal();
+    });
+
+    modalSendBtn.addEventListener('click', () => {
+      const details = Object.entries(currentSelections)
+        .map(([k, v]) => `- ${k}: ${v}`)
+        .join('\n');
+      const msg = encodeURIComponent(
+        `Hola Soluciones Gráficas, vi su catálogo interactivo y quiero cotizar:\n\nServicio: ${currentService}\n${details}\n\n¿Me confirman precio y tiempo de entrega?`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener');
+      closeQuoteModal();
+    });
+  </script>
+</body>
+</html>
