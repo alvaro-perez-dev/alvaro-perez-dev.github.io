@@ -15,7 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Paleta extraída de tu tarjeta de marca */
       --slate-deep: #162232;
       --slate-mid: #26394F;
       --slate-soft: #43576E;
@@ -24,13 +23,11 @@
       --gold: #D8A46F;
       --gold-light: #EED4B7;
 
-      /* Superficies Glassmorphism (efecto vidrio esmerilado) */
       --glass-bg: rgba(246, 242, 238, 0.78);
       --glass-bg-strong: rgba(249, 246, 242, 0.88);
       --glass-border: rgba(255, 255, 255, 0.65);
       --glass-shadow: 0 20px 50px rgba(15, 23, 36, 0.28);
 
-      /* Textos */
       --text-dark: #162232;
       --text-muted: #475569;
       --text-light: #F8FAFC;
@@ -38,11 +35,7 @@
       --accent-green: #0F9D76;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -50,7 +43,6 @@
       line-height: 1.6;
       overflow-x: hidden;
       min-height: 100vh;
-      /* Fondo atmosférico idéntico al degradado de tu tarjeta */
       background-color: var(--slate-deep);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(216, 164, 111, 0.42) 0%, transparent 45%),
@@ -61,9 +53,7 @@
       background-attachment: fixed;
     }
 
-    h1, h2, .serif-title {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
+    h1, h2, .serif-title { font-family: 'Playfair Display', Georgia, serif; }
 
     .container {
       width: 100%;
@@ -72,7 +62,6 @@
       padding: 0 24px;
     }
 
-    /* NAVBAR VIDRIO */
     header {
       position: sticky;
       top: 0;
@@ -127,11 +116,8 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--gold-light);
-    }
+    .nav-links a:hover { color: var(--gold-light); }
 
-    /* BOTONES */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -194,7 +180,6 @@
       border-color: var(--gold-light);
     }
 
-    /* HERO CON BALI COLGADO JUSTO SOBRE EL BORDE SUPERIOR */
     .hero {
       padding: 188px 0 70px;
       text-align: center;
@@ -206,7 +191,6 @@
       margin: 0 auto;
     }
 
-    /* ANIMACIÓN Y POSICIÓN EXACTA DE BALI */
     .bali-container {
       position: absolute;
       top: -158px;
@@ -229,13 +213,11 @@
       transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
-    /* Hover interactivo sobre Bali */
     .bali-container:hover .bali-cat {
       transform: scale(1.03);
       filter: drop-shadow(0 16px 22px rgba(15, 23, 36, 0.42));
     }
 
-    /* Globo de diálogo de miau */
     .bali-bubble {
       position: absolute;
       top: -22px;
@@ -271,14 +253,9 @@
       opacity: 1;
     }
 
-    /* Respiración anclada al borde del recuadro para que nunca se despegue */
     @keyframes bali-breathe {
-      0% {
-        transform: scale(1) rotate(0deg);
-      }
-      100% {
-        transform: scale(1.015) rotate(0.6deg);
-      }
+      0% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1.015) rotate(0.6deg); }
     }
 
     .hero-glass-card {
@@ -349,14 +326,9 @@
       gap: 14px;
     }
 
-    /* SECCIONES */
-    section {
-      padding: 72px 0;
-    }
+    section { padding: 72px 0; }
 
-    .section-header {
-      margin-bottom: 44px;
-    }
+    .section-header { margin-bottom: 44px; }
 
     .section-tag {
       color: var(--gold-light);
@@ -382,7 +354,6 @@
       font-size: 1.04rem;
     }
 
-    /* GRID DE PROYECTOS VIDRIO CON EFECTO 3D */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
@@ -425,6 +396,9 @@
     .preview-kyng {
       background: linear-gradient(135deg, #0F5E59 0%, #177E75 55%, #C86D2E 100%);
     }
+    .preview-sg {
+      background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 48%, #d946ef 100%);
+    }
     .preview-brisa {
       background: linear-gradient(135deg, #231915 0%, #8C421C 65%, #C86D2E 100%);
     }
@@ -434,8 +408,8 @@
     .preview-inet {
       background: linear-gradient(135deg, #162232 0%, #334155 60%, #8C5830 100%);
     }
-    .preview-asistente {
-      background: linear-gradient(135deg, #064e3b, #059669);
+    .preview-cert {
+      background: linear-gradient(135deg, #0f766e 0%, #059669 55%, #1e3a8a 100%);
     }
 
     .project-badge {
@@ -496,7 +470,6 @@
       border-radius: 8px;
     }
 
-    /* SERVICIOS VIDRIO */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -559,7 +532,6 @@
       display: block;
     }
 
-    /* BANNER FINAL DE CONTACTO */
     .cta-box {
       position: relative;
       border-radius: 28px;
@@ -600,7 +572,6 @@
       z-index: 2;
     }
 
-    /* FOOTER */
     footer {
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(15, 23, 36, 0.45);
@@ -626,28 +597,14 @@
       transition: color 0.2s;
     }
 
-    .footer-links a:hover {
-      color: var(--gold-light);
-    }
+    .footer-links a:hover { color: var(--gold-light); }
 
     @media (max-width: 768px) {
-      .nav-links a:not(.btn) {
-        display: none;
-      }
-      .hero {
-        padding: 152px 0 48px;
-      }
-      .bali-container {
-        width: 170px;
-        top: -125px;
-      }
-      .bali-cat {
-        width: 170px;
-      }
-      .hero-glass-card {
-        padding: 50px 22px 38px;
-        border-radius: 24px;
-      }
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 152px 0 48px; }
+      .bali-container { width: 170px; top: -125px; }
+      .bali-cat { width: 170px; }
+      .hero-glass-card { padding: 50px 22px 38px; border-radius: 24px; }
     }
   </style>
 </head>
@@ -671,12 +628,11 @@
     </div>
   </header>
 
-  <!-- HERO SECTION CON BALI ANIMADO COLGADO -->
   <main>
+    <!-- HERO CON BALI -->
     <section class="hero">
       <div class="container">
         <div class="hero-wrapper">
-          <!-- Contenedor Interactivo de Bali -->
           <div class="bali-container" id="bali-box">
             <div class="bali-bubble" id="bali-text">¡Miau! 🐾</div>
             <img src="./bali.png" alt="Bali, el gato mascota de Álvaro Pérez" class="bali-cat" id="bali-img" />
@@ -704,7 +660,7 @@
       </div>
     </section>
 
-    <!-- VITRINA DE PROYECTOS -->
+    <!-- VITRINA DE PROYECTOS (7 TARJETAS) -->
     <section id="proyectos">
       <div class="container">
         <div class="section-header">
@@ -748,13 +704,33 @@
                 <span class="tech-tag">Filtros JS</span>
                 <span class="tech-tag">WhatsApp Directo</span>
               </div>
-              <a href="https://alvaropjw-ai.github.io/demo-kyngtravels/" target="_blank" rel="noopener" class="btn btn-copper" style="width: 100%;">
+              <a href="https://alvaro-perez-dev.github.io/demo-kyngtravels/" target="_blank" rel="noopener" class="btn btn-copper" style="width: 100%;">
                 Ver Demo en Vivo ↗
               </a>
             </div>
           </article>
 
-          <!-- PROYECTO 3: DEMO RESTAURANTE -->
+          <!-- PROYECTO 3: DEMO SOLUCIONES GRÁFICAS -->
+          <article class="project-card tilt-card">
+            <div class="project-preview preview-sg">
+              <span class="project-badge">🟢 Demo en Vivo • Agencia de Publicidad</span>
+              <div class="preview-mockup-title">Soluciones Gráficas</div>
+            </div>
+            <div class="project-body">
+              <h3>Catálogo Interactivo y Cotizador</h3>
+              <p>Catálogo web para agencia de publicidad e impresión en Santa Marta. Incluye filtros por servicio, interruptor LED en avisos 3D, botones de vidrio y configurador de cotización directo a WhatsApp.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">Glassmorphism</span>
+                <span class="tech-tag">Configurador JS</span>
+                <span class="tech-tag">WhatsApp Directo</span>
+              </div>
+              <a href="./demo-graficas/index.html" target="_blank" rel="noopener" class="btn btn-copper" style="width: 100%;">
+                Ver Demo en Vivo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- PROYECTO 4: DEMO RESTAURANTE -->
           <article class="project-card tilt-card">
             <div class="project-preview preview-brisa">
               <span class="project-badge">🍽️ Modelo Demo • Gastronomía</span>
@@ -774,7 +750,7 @@
             </div>
           </article>
 
-          <!-- PROYECTO 4: DEMO HOTEL -->
+          <!-- PROYECTO 5: DEMO HOTEL -->
           <article class="project-card tilt-card">
             <div class="project-preview preview-tayrona">
               <span class="project-badge">🌴 Modelo Demo • Turismo & Hoteles</span>
@@ -794,7 +770,7 @@
             </div>
           </article>
 
-          <!-- PROYECTO 5: INET DIGITAL -->
+          <!-- PROYECTO 6: INET DIGITAL -->
           <article class="project-card tilt-card">
             <div class="project-preview preview-inet">
               <span class="project-badge">🚀 Proyecto Corporativo</span>
@@ -814,9 +790,9 @@
             </div>
           </article>
 
-          <!-- PROYECTO 6: ASISTENTE CERTIFICADO -->
+          <!-- PROYECTO 7: ASISTENTE CERTIFICADO -->
           <article class="project-card tilt-card">
-            <div class="project-preview preview-asistente">
+            <div class="project-preview preview-cert">
               <span class="project-badge">App IA en Vivo</span>
               <div class="preview-mockup-title">Asistente Certificado</div>
             </div>
@@ -828,7 +804,7 @@
                 <span class="tech-tag">Gemini API</span>
                 <span class="tech-tag">Accesibilidad LSC</span>
               </div>
-              <a href="https://asistente-certificado-discapacidad.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+              <a href="https://wa.me/573124385497?text=Hola%20%C3%81lvaro,%20me%20interesa%20ver%20el%20Asistente%20Certificado%20en%20vivo." target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
                 Ver App en Vivo ↗
               </a>
             </div>
@@ -920,11 +896,10 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="https://github.com/alvaropjw-ai" target="_blank" rel="noopener">GitHub (@alvaropjw-ai)</a>
+        <a href="https://github.com/alvaro-perez-dev" target="_blank" rel="noopener">GitHub (@alvaro-perez-dev)</a>
         <a href="https://www.linkedin.com/in/alvaroperez-dev/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://comprainteligente.me" target="_blank" rel="noopener">Sin Letra Pequeña</a>
       </div>
@@ -932,9 +907,7 @@
     </div>
   </footer>
 
-  <!-- SCRIPTS DE INTERACCIÓN Y ANIMACIÓN -->
   <script>
-    // Lógica interactiva de Bali
     const baliBox = document.getElementById('bali-box');
     const baliImg = document.getElementById('bali-img');
     const baliText = document.getElementById('bali-text');
@@ -946,7 +919,6 @@
       if (isWinking) return;
       isWinking = true;
       baliImg.src = './bali-saludo.png';
-      
       setTimeout(() => {
         if (!baliBox.matches(':hover')) {
           baliImg.src = './bali.png';
@@ -955,14 +927,12 @@
       }, 1400);
     }
 
-    // 1. Guiño espontáneo cada 6.5 segundos
     setInterval(() => {
       if (!baliBox.matches(':hover')) {
         activateWink();
       }
     }, 6500);
 
-    // 2. Al pasar el mouse: guiña y saluda de inmediato
     baliBox.addEventListener('mouseenter', () => {
       baliImg.src = './bali-saludo.png';
     });
@@ -972,34 +942,24 @@
       isWinking = false;
     });
 
-    // 3. Al hacer clic: globo de diálogo interactivo
     const frases = ["¡Miau! 🐾", "¡Hola! 👋", "¡Bienvenidos! 🏝️", "¡Purrr... 🧡", "¡Álvaro es el pro! 💻"];
     baliBox.addEventListener('click', () => {
       activateWink();
       baliText.textContent = frases[clickCount % frases.length];
       clickCount++;
       baliText.classList.add('show');
-
       baliImg.style.transform = 'scale(1.08)';
-      setTimeout(() => {
-        baliImg.style.transform = '';
-      }, 250);
-
-      setTimeout(() => {
-        baliText.classList.remove('show');
-      }, 2200);
+      setTimeout(() => { baliImg.style.transform = ''; }, 250);
+      setTimeout(() => { baliText.classList.remove('show'); }, 2200);
     });
 
-    // Efecto 3D en las tarjetas de proyectos
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -4;
-        const rotateY = ((x - centerX) / centerX) * 4;
+        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
       });
       card.addEventListener('mouseleave', () => {
